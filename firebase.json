@@ -1,0 +1,22 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "newss-71967",
+          "appId": "1:315958183768:android:664ec360fa78019dd6472d",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "newss-71967",
+          "configurations": {
+            "android": "1:315958183768:android:664ec360fa78019dd6472d",
+            "ios": "1:315958183768:ios:f8451b1e49789d29d6472d"
+          }
+        }
+      }
+    }
+  }
+}

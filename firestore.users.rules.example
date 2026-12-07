@@ -1,0 +1,36 @@
+// Merge this block into your existing rules. Remove overlapping broad writes
+// (e.g. allow read, write: if true): Firestore allow rules are additive.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true;
+    }
+    match /articles/{articleId}/comments/{commentId} {
+      allow delete: if request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'mod'];
+    }
+    match /users/{uid} {
+      match /savedWords/{wordId} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid &&
+          request.resource.data.keys().hasOnly(['text', 'translation', 'savedAt']) &&
+          request.resource.data.text is string &&
+          request.resource.data.translation is string &&
+          request.resource.data.savedAt is timestamp;
+      }
+      allow read: if request.auth != null && (request.auth.uid == uid || admin());
+      allow create: if request.auth != null && request.auth.uid == uid &&
+        request.resource.data.uid == uid && request.resource.data.role == 'user' &&
+        request.resource.data.isActive == true;
+      allow update: if admin() || (request.auth != null && request.auth.uid == uid &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['fullName', 'phone', 'image']));
+      allow delete: if admin() && request.auth.uid != uid &&
+        resource.data.role != 'admin';
+    }
+  }
+}
