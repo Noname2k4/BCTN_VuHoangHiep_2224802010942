@@ -21,8 +21,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   void initState() {
     super.initState();
-    final user =
-        Provider.of<AuthenViewModel>(context, listen: false).currentUser;
+    final user = Provider.of<AuthenViewModel>(
+      context,
+      listen: false,
+    ).currentUser;
 
     _nameController = TextEditingController(text: user?.fullName ?? '');
     _phoneController = TextEditingController(text: user?.phone ?? '');
@@ -53,7 +55,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Cập nhật thông tin thành công!'),
+          content: const Text('Profile updated'),
           backgroundColor: const Color(0xFF015E53),
           behavior: SnackBarBehavior.floating,
         ),
@@ -74,7 +76,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         backgroundColor: colors.surface,
         body: Center(
           child: Text(
-            "Không có thông tin người dùng",
+            "Profile unavailable",
             style: textTheme.bodyLarge?.copyWith(color: colors.onSurface),
           ),
         ),
@@ -84,11 +86,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF015E53), 
+        backgroundColor: const Color(0xFF015E53),
         elevation: 0.6,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
-          "Chỉnh sửa hồ sơ",
+          "Edit profile",
           style: textTheme.titleLarge?.copyWith(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -106,9 +108,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               _buildTextField(
                 context: context,
                 controller: _nameController,
-                label: "Họ và tên",
+                label: "Full name",
                 icon: Icons.person_outline,
-                validator: (v) => v!.isEmpty ? "Vui lòng nhập họ tên" : null,
+                validator: (v) => v!.isEmpty ? "Enter your full name" : null,
               ),
 
               const SizedBox(height: 20),
@@ -116,11 +118,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               _buildTextField(
                 context: context,
                 controller: _phoneController,
-                label: "Số điện thoại",
+                label: "Phone number",
                 icon: Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
-                validator: (v) =>
-                    v!.isEmpty ? "Vui lòng nhập số điện thoại" : null,
+                validator: (v) => v!.isEmpty ? "Enter your phone number" : null,
               ),
 
               const SizedBox(height: 20),
@@ -148,7 +149,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   child: _isSaving
                       ? const CircularProgressIndicator(color: Colors.white)
                       : Text(
-                          "Lưu thay đổi",
+                          "Save changes",
                           style: textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
@@ -182,12 +183,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       validator: validator,
       style: textTheme.bodyLarge?.copyWith(color: colors.onSurface),
       decoration: InputDecoration(
-        prefixIcon: Icon(icon, color: const Color(0xFF015E53)), 
+        prefixIcon: Icon(icon, color: const Color(0xFF015E53)),
         labelText: label,
-        labelStyle:
-            textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+        labelStyle: textTheme.bodyMedium?.copyWith(
+          color: colors.onSurfaceVariant,
+        ),
         filled: true,
-        fillColor: colors.surface, 
+        fillColor: colors.surface,
         errorStyle: TextStyle(color: colors.error),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -201,8 +203,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: Color(0xFF015E53), width: 1),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
       ),
     );
   }

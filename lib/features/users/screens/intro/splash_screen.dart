@@ -72,13 +72,13 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 8),
 
             const Text(
-              'Chào mừng đến với Newss',
+              'Welcome to Newss',
               style: TextStyle(fontSize: 14, color: Colors.white70),
             ),
             const SizedBox(height: 40),
             if (_hasError) ...[
               const Text(
-                'Không thể khôi phục phiên. Kiểm tra kết nối và thử lại.',
+                'Could not restore your session. Check your connection and try again.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white),
               ),
@@ -87,7 +87,10 @@ class _SplashScreenState extends State<SplashScreen> {
                   setState(() => _hasError = false);
                   _restoreSession();
                 },
-                child: const Text('Thử lại', style: TextStyle(color: Colors.white)),
+                child: const Text(
+                  'Retry',
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
             ] else
               const CircularProgressIndicator(color: Colors.white),

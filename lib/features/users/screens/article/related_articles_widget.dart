@@ -23,7 +23,7 @@ class RelatedArticlesWidget extends StatelessWidget {
       children: [
         const SizedBox(height: 20),
         Text(
-          "Bài viết liên quan",
+          "Related articles",
           style: theme.textTheme.titleMedium?.copyWith(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -46,7 +46,7 @@ class RelatedArticlesWidget extends StatelessWidget {
             final related = snapshot.data!;
             if (related.isEmpty) {
               return Text(
-                "Không có bài viết liên quan.",
+                "No related articles.",
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -86,7 +86,7 @@ class RelatedArticlesWidget extends StatelessWidget {
                         const SizedBox(width: 10),
 
                         SizedBox(
-                          width: 140, 
+                          width: 140,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -101,7 +101,7 @@ class RelatedArticlesWidget extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                "Ngày: ${article.date.toLocal().toString().split(' ')[0]}",
+                                "Date: ${article.date.toLocal().toString().split(' ')[0]}",
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: colors.outline,
                                 ),

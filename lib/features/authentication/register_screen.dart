@@ -45,7 +45,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                "Tạo tài khoản mới",
+                "Create account",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 26,
@@ -54,7 +54,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                "Điền thông tin bên dưới để bắt đầu nhé!",
+                "Enter your details to get started.",
                 style: TextStyle(color: Colors.black54, fontSize: 16),
               ),
               const SizedBox(height: 12),
@@ -63,7 +63,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 controller: fullNameController,
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
-                  labelText: "Họ và tên",
+                  labelText: "Full name",
                   labelStyle: const TextStyle(color: Colors.black54),
                   filled: true,
                   fillColor: lightGrey,
@@ -83,7 +83,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 controller: phoneController,
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
-                  labelText: "Số điện thoại",
+                  labelText: "Phone number",
                   labelStyle: const TextStyle(color: Colors.black54),
                   filled: true,
                   fillColor: lightGrey,
@@ -124,7 +124,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 obscureText: true,
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
-                  labelText: "Mật khẩu",
+                  labelText: "Password",
                   labelStyle: const TextStyle(color: Colors.black54),
                   filled: true,
                   fillColor: lightGrey,
@@ -145,7 +145,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 obscureText: true,
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
-                  labelText: "Xác nhận mật khẩu",
+                  labelText: "Confirm password",
                   labelStyle: const TextStyle(color: Colors.black54),
                   filled: true,
                   fillColor: lightGrey,
@@ -180,20 +180,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         onPressed: () async {
                           String? error;
                           if (fullNameController.text.trim().isEmpty) {
-                            error = 'Vui lòng nhập họ tên.';
+                            error = 'Enter your full name.';
                           } else if (!RegExp(
                             r'^\+?[0-9]{9,15}$',
                           ).hasMatch(phoneController.text.trim())) {
-                            error = 'Số điện thoại không hợp lệ.';
+                            error = 'Enter a valid phone number.';
                           } else if (!RegExp(
                             r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
                           ).hasMatch(emailController.text.trim())) {
-                            error = 'Email không đúng định dạng.';
+                            error = 'Enter a valid email address.';
                           } else if (passwordController.text.length < 6) {
-                            error = 'Mật khẩu cần ít nhất 6 ký tự.';
+                            error = 'Use at least 6 characters.';
                           } else if (passwordController.text !=
                               confirmController.text) {
-                            error = 'Xác nhận mật khẩu không khớp.';
+                            error = 'Passwords do not match.';
                           }
                           setState(() => _error = error);
                           if (error != null) return;
@@ -211,9 +211,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                           if (success) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text("Đăng ký thành công"),
-                              ),
+                              const SnackBar(content: Text("Account created")),
                             );
                             Navigator.of(context).pushReplacement(
                               MaterialPageRoute(
@@ -231,7 +229,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                         child: const Text(
-                          "Đăng ký",
+                          "Sign up",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -251,7 +249,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     );
                   },
                   child: Text(
-                    "Đã có tài khoản? Đăng nhập",
+                    "Already have an account? Sign in",
                     style: TextStyle(color: primaryRed, fontSize: 15),
                   ),
                 ),

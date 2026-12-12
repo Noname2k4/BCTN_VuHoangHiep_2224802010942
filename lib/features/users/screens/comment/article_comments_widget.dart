@@ -36,7 +36,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Bình luận",
+            "Comments",
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: 20,
@@ -59,7 +59,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
               final comments = snapshot.data ?? [];
               if (comments.isEmpty) {
                 return Text(
-                  "Chưa có bình luận nào.",
+                  "No comments yet.",
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurface.withOpacity(0.6),
                   ),
@@ -157,7 +157,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
                   controller: _commentController,
                   style: theme.textTheme.bodyMedium,
                   decoration: InputDecoration(
-                    hintText: "Nhập bình luận...",
+                    hintText: "Write a comment...",
                     filled: true,
                     fillColor: theme.colorScheme.surface,
                     contentPadding: const EdgeInsets.symmetric(
@@ -187,9 +187,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
                     final user = FirebaseAuth.instance.currentUser;
                     if (user == null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Vui lòng đăng nhập để bình luận."),
-                        ),
+                        const SnackBar(content: Text("Sign in to comment.")),
                       );
                       return;
                     }
@@ -202,7 +200,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
                         widget.article.id,
                         CommentModel(
                           id: '',
-                          user: profile['fullName'] as String? ?? 'Người dùng',
+                          user: profile['fullName'] as String? ?? 'User',
                           userId: user.uid,
                           image: profile['image'] as String? ?? '',
                           text: text,
@@ -215,7 +213,7 @@ class _ArticleCommentsWidgetState extends State<ArticleCommentsWidget> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text(
-                            'Không gửi được bình luận. Vui lòng thử lại.',
+                            'Could not post comment. Try again.',
                             style: TextStyle(color: Colors.red),
                           ),
                         ),

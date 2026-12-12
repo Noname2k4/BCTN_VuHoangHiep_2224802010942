@@ -37,7 +37,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text("Đổi mật khẩu thành công!"),
+            content: const Text("Password updated"),
             backgroundColor: const Color(0xFF015E53),
             behavior: SnackBarBehavior.floating,
           ),
@@ -47,7 +47,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     } on FirebaseAuthException catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(e.message ?? "Đổi mật khẩu thất bại"),
+          content: Text(e.message ?? "Could not update password"),
           backgroundColor: Colors.red,
         ),
       );
@@ -78,7 +78,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         elevation: 0.6,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
-          "Đổi mật khẩu",
+          "Change password",
           style: textTheme.titleLarge?.copyWith(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -96,10 +96,11 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               _buildPasswordField(
                 context: context,
                 controller: _oldPassCtrl,
-                label: "Mật khẩu cũ",
+                label: "Current password",
                 icon: Icons.lock_outline,
-                validator: (v) =>
-                    v == null || v.isEmpty ? "Vui lòng nhập mật khẩu cũ" : null,
+                validator: (v) => v == null || v.isEmpty
+                    ? "Enter your current password"
+                    : null,
               ),
 
               const SizedBox(height: 20),
@@ -107,14 +108,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               _buildPasswordField(
                 context: context,
                 controller: _newPassCtrl,
-                label: "Mật khẩu mới",
+                label: "New password",
                 icon: Icons.lock_reset,
                 validator: (v) {
                   if (v == null || v.isEmpty) {
-                    return "Vui lòng nhập mật khẩu mới";
+                    return "Enter a new password";
                   }
                   if (v.length < 6) {
-                    return "Mật khẩu tối thiểu 6 ký tự";
+                    return "Use at least 6 characters";
                   }
                   return null;
                 },
@@ -125,10 +126,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               _buildPasswordField(
                 context: context,
                 controller: _confirmPassCtrl,
-                label: "Xác nhận mật khẩu mới",
+                label: "Confirm new password",
                 icon: Icons.lock_outline,
                 validator: (v) =>
-                    v != _newPassCtrl.text ? "Mật khẩu không khớp" : null,
+                    v != _newPassCtrl.text ? "Passwords do not match" : null,
               ),
 
               const SizedBox(height: 40),
@@ -147,7 +148,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   child: _isSaving
                       ? const CircularProgressIndicator(color: Colors.white)
                       : Text(
-                          "Đổi mật khẩu",
+                          "Change password",
                           style: textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
@@ -180,8 +181,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       decoration: InputDecoration(
         prefixIcon: Icon(icon, color: const Color(0xFF015E53)),
         labelText: label,
-        labelStyle:
-            textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+        labelStyle: textTheme.bodyMedium?.copyWith(
+          color: colors.onSurfaceVariant,
+        ),
         filled: true,
         fillColor: colors.surface,
         errorStyle: TextStyle(color: colors.error),
@@ -195,11 +197,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide:
-              const BorderSide(color: Color(0xFF015E53), width: 1),
+          borderSide: const BorderSide(color: Color(0xFF015E53), width: 1),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
       ),
     );
   }

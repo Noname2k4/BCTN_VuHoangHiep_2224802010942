@@ -12,10 +12,10 @@ class ReadingHistoryScreen extends StatelessWidget {
   String timeAgo(DateTime date) {
     final diff = DateTime.now().difference(date);
 
-    if (diff.inSeconds < 60) return '${diff.inSeconds} giây trước';
-    if (diff.inMinutes < 60) return '${diff.inMinutes} phút trước';
-    if (diff.inHours < 24) return '${diff.inHours} giờ trước';
-    return '${diff.inDays} ngày trước';
+    if (diff.inSeconds < 60) return '${diff.inSeconds}s ago';
+    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
+    if (diff.inHours < 24) return '${diff.inHours}h ago';
+    return '${diff.inDays} days ago';
   }
 
   @override
@@ -28,7 +28,7 @@ class ReadingHistoryScreen extends StatelessWidget {
 
       appBar: AppBar(
         title: const Text(
-          'Đã xem gần đây',
+          'Reading history',
           style: TextStyle(
             color: Colors.white,
             fontSize: 20,
@@ -66,7 +66,7 @@ class ReadingHistoryScreen extends StatelessWidget {
               if (historyList.isEmpty) {
                 return Center(
                   child: Text(
-                    'Chưa có bài báo nào.',
+                    'No articles yet.',
                     style: TextStyle(
                       color: theme.colorScheme.onSurface.withOpacity(.6),
                     ),
@@ -161,7 +161,7 @@ class ReadingHistoryScreen extends StatelessWidget {
                                 const SizedBox(height: 4),
 
                                 Text(
-                                  'Đã đọc ${timeAgo(item.readAt)}',
+                                  'Read ${timeAgo(item.readAt)}',
                                   style: theme.textTheme.labelSmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant
                                         .withOpacity(0.7),

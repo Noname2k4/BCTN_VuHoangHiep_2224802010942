@@ -16,9 +16,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final email = _emailController.text.trim();
 
     if (email.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Vui lòng nhập email của bạn")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Enter your email address")));
       return;
     }
 
@@ -28,23 +28,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            "Liên kết đặt lại mật khẩu đã được gửi đến email của bạn!",
-          ),
+          content: Text("Password reset link sent. Check your email."),
         ),
       );
     } on FirebaseAuthException catch (e) {
-      String message = "Đã có lỗi xảy ra. Vui lòng thử lại.";
+      String message = "Something went wrong. Try again.";
 
       if (e.code == 'user-not-found') {
-        message = "Không tìm thấy tài khoản với email này.";
+        message = "No account found with this email.";
       } else if (e.code == 'invalid-email') {
-        message = "Địa chỉ email không hợp lệ.";
+        message = "Enter a valid email address.";
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     } finally {
       setState(() => _isLoading = false);
     }
@@ -52,7 +50,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryRed = Color(0xFF015E53); 
+    const Color primaryRed = Color(0xFF015E53);
     const Color lightGrey = Color(0xFFF4F4F4);
 
     return Scaffold(
@@ -62,11 +60,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.black),
         title: const Text(
-          "Quên mật khẩu",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
+          "Forgot password",
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
         ),
       ),
       body: Padding(
@@ -75,7 +70,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              "Khôi phục mật khẩu",
+              "Reset password",
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -84,11 +79,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              "Nhập địa chỉ email của bạn để nhận hướng dẫn đặt lại mật khẩu.",
-              style: TextStyle(
-                color: Colors.black54,
-                fontSize: 16,
-              ),
+              "Enter your email to reset your password.",
+              style: TextStyle(color: Colors.black54, fontSize: 16),
             ),
             const SizedBox(height: 30),
 
@@ -120,7 +112,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _resetPassword,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryRed, 
+                  backgroundColor: primaryRed,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),
                   ),
@@ -135,7 +127,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         ),
                       )
                     : const Text(
-                        "Gửi liên kết đặt lại mật khẩu",
+                        "Send reset link",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,

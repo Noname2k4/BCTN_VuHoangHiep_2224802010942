@@ -72,7 +72,7 @@ class AuthenViewModel extends ChangeNotifier {
 
       if (!doc.exists) {
         await _auth.signOut();
-        errorMessage = "Tài khoản không tồn tại";
+        errorMessage = "Account not found";
         isLoading = false;
         notifyListeners();
         return false;
@@ -82,7 +82,8 @@ class AuthenViewModel extends ChangeNotifier {
 
       if (!user.isActive) {
         await _auth.signOut();
-        errorMessage = "Tài khoản của bạn đã bị chặn bởi quản trị viên";
+        errorMessage =
+            "Your account has been blocked. Contact an administrator.";
         isLoading = false;
         notifyListeners();
         return false;
@@ -114,7 +115,7 @@ class AuthenViewModel extends ChangeNotifier {
 
       final googleUser = await googleSignIn.signIn();
       if (googleUser == null) {
-        errorMessage = "Bạn đã hủy đăng nhập Google.";
+        errorMessage = "Google sign-in canceled.";
         isLoading = false;
         notifyListeners();
         return false;
@@ -137,7 +138,7 @@ class AuthenViewModel extends ChangeNotifier {
       if (!doc.exists) {
         final newUser = UserModel(
           uid: firebaseUser.uid,
-          fullName: firebaseUser.displayName ?? 'Người dùng Google',
+          fullName: firebaseUser.displayName ?? 'Google user',
           phone: firebaseUser.phoneNumber ?? '',
           email: firebaseUser.email ?? '',
           image: firebaseUser.photoURL ?? '',
@@ -157,7 +158,8 @@ class AuthenViewModel extends ChangeNotifier {
 
         if (!user.isActive) {
           await _auth.signOut();
-          errorMessage = "Tài khoản của bạn đã bị chặn bởi quản trị viên";
+          errorMessage =
+              "Your account has been blocked. Contact an administrator.";
           isLoading = false;
           notifyListeners();
           return false;
@@ -257,34 +259,34 @@ String authErrorMessage(Object error) {
   final code = error is FirebaseException ? error.code : '';
   switch (code) {
     case 'invalid-email':
-      return 'Email không đúng định dạng.';
+      return 'Enter a valid email address.';
     case 'email-already-in-use':
-      return 'Email này đã được đăng ký.';
+      return 'This email is already registered.';
     case 'weak-password':
-      return 'Mật khẩu quá yếu. Hãy dùng mật khẩu mạnh hơn.';
+      return 'Choose a stronger password.';
     case 'invalid-credential':
     case 'invalid-login-credentials':
     case 'wrong-password':
-      return 'Email hoặc mật khẩu không đúng.';
+      return 'Incorrect email or password.';
     case 'user-not-found':
-      return 'Tài khoản chưa được đăng ký.';
+      return 'Account not found.';
     case 'user-disabled':
-      return 'Tài khoản đã bị khóa.';
+      return 'Your account is disabled.';
     case 'too-many-requests':
-      return 'Bạn thử quá nhiều lần. Vui lòng thử lại sau.';
+      return 'Too many attempts. Try again later.';
     case 'network-request-failed':
     case 'unavailable':
-      return 'Không kết nối được mạng. Vui lòng thử lại.';
+      return 'No connection. Try again.';
     case 'permission-denied':
-      return 'Không thể truy cập hồ sơ. Vui lòng liên hệ quản trị viên.';
+      return 'Cannot access your profile. Contact an administrator.';
     case 'operation-not-allowed':
-      return 'Cách đăng nhập này chưa được bật.';
+      return 'This sign-in method is unavailable.';
     case 'account-exists-with-different-credential':
-      return 'Email này dùng cách đăng nhập khác.';
+      return 'Use your original sign-in method for this email.';
     case 'popup-closed-by-user':
     case 'web-context-canceled':
-      return 'Bạn đã hủy đăng nhập.';
+      return 'Sign-in canceled.';
     default:
-      return 'Có lỗi xảy ra. Vui lòng thử lại.';
+      return 'Something went wrong. Try again.';
   }
 }

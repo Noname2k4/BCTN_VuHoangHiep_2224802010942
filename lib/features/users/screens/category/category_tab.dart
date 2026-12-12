@@ -41,7 +41,7 @@ class _CategoryTabState extends State<CategoryTab> {
           if (snapshot.hasError) {
             return Center(
               child: Text(
-                'Lỗi: ${snapshot.error}',
+                'Error: ${snapshot.error}',
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             );
@@ -52,7 +52,7 @@ class _CategoryTabState extends State<CategoryTab> {
           if (categories.isEmpty) {
             return Center(
               child: Text(
-                'Chưa có danh mục nào.',
+                'No categories yet.',
                 style: TextStyle(
                   color: theme.colorScheme.onSurface.withOpacity(0.6),
                 ),

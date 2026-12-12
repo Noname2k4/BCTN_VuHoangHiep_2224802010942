@@ -41,7 +41,7 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
       backgroundColor: theme.scaffoldBackgroundColor,
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF015E53), 
+        backgroundColor: const Color(0xFF015E53),
         elevation: 1,
         title: Text(
           widget.categoryTitle,
@@ -57,7 +57,6 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
       body: FutureBuilder<List<ArticleModel>>(
         future: _futureArticles,
         builder: (context, snapshot) {
-          
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(
               child: CircularProgressIndicator(
@@ -69,7 +68,7 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
           if (snapshot.hasError) {
             return Center(
               child: Text(
-                'Lỗi: ${snapshot.error}',
+                'Error: ${snapshot.error}',
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             );
@@ -80,7 +79,7 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
           if (articles.isEmpty) {
             return Center(
               child: Text(
-                'Không có bài viết nào trong danh mục này.',
+                'No articles in this category.',
                 style: TextStyle(
                   color: theme.colorScheme.onSurface.withOpacity(0.6),
                 ),
@@ -119,12 +118,11 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
                   margin: const EdgeInsets.only(bottom: 20),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    color: Colors.transparent, 
+                    color: Colors.transparent,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
                       ClipRRect(
                         borderRadius: const BorderRadius.only(
                           topLeft: Radius.circular(16),
@@ -145,9 +143,7 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
                                     : Colors.grey[300],
                                 child: Icon(
                                   Icons.article_outlined,
-                                  color: isDark
-                                      ? Colors.white54
-                                      : Colors.grey,
+                                  color: isDark ? Colors.white54 : Colors.grey,
                                   size: 50,
                                 ),
                               ),
@@ -158,7 +154,6 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-
                             Text(
                               article.title,
                               maxLines: 2,
@@ -177,18 +172,20 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: theme.colorScheme.onSurface
-                                    .withOpacity(0.7),
+                                color: theme.colorScheme.onSurface.withOpacity(
+                                  0.7,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 8),
 
                             Text(
-                              'Ngày đăng: ${article.date.toLocal().toString().split(' ')[0]}',
+                              'Published: ${article.date.toLocal().toString().split(' ')[0]}',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: theme.colorScheme.onSurface
-                                    .withOpacity(0.5),
+                                color: theme.colorScheme.onSurface.withOpacity(
+                                  0.5,
+                                ),
                               ),
                             ),
                           ],

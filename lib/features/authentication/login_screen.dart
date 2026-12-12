@@ -26,7 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _signIn() async {
     if (_emailController.text.trim().isEmpty ||
         _passwordController.text.isEmpty) {
-      _showError('Vui lòng nhập email và mật khẩu.');
+      _showError('Enter your email and password.');
       return;
     }
     setState(() {
@@ -57,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
       } else {
-        _showError(authVM.errorMessage ?? "Có lỗi xảy ra. Vui lòng thử lại.");
+        _showError(authVM.errorMessage ?? "Something went wrong. Try again.");
       }
     } catch (e) {
       _showError(authErrorMessage(e));
@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
           MaterialPageRoute(builder: (_) => const HomeScreen()),
         );
       } else {
-        _showError(authVM.errorMessage ?? "Có lỗi xảy ra. Vui lòng thử lại.");
+        _showError(authVM.errorMessage ?? "Something went wrong. Try again.");
       }
     } catch (e) {
       _showError(authErrorMessage(e));
@@ -100,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
         foregroundColor: primaryRed,
         elevation: 0,
         leading: IconButton(
-          tooltip: 'Quay lại',
+          tooltip: 'Back',
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             final navigator = Navigator.of(context);
@@ -135,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 10),
 
               const Text(
-                "Chào mừng trở lại!",
+                "Welcome back!",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
@@ -144,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 8),
               const Text(
-                "Đăng nhập để tiếp tục đọc báo nhé!",
+                "Sign in to keep reading.",
                 style: TextStyle(color: Colors.black54, fontSize: 16),
               ),
               const SizedBox(height: 10),
@@ -174,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 obscureText: true,
                 style: const TextStyle(color: Colors.black),
                 decoration: InputDecoration(
-                  labelText: "Mật khẩu",
+                  labelText: "Password",
                   labelStyle: const TextStyle(color: Colors.black54),
                   filled: true,
                   fillColor: lightGrey,
@@ -202,7 +202,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
                   },
                   child: const Text(
-                    "Quên mật khẩu?",
+                    "Forgot password?",
                     style: TextStyle(
                       color: primaryRed,
                       fontWeight: FontWeight.w500,
@@ -236,7 +236,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: _isLoading
                       ? const CircularProgressIndicator(color: Colors.white)
                       : const Text(
-                          "Đăng nhập",
+                          "Sign in",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -255,7 +255,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     height: 24,
                   ),
                   label: const Text(
-                    "Đăng nhập bằng Google",
+                    "Continue with Google",
                     style: TextStyle(fontSize: 16, color: Colors.black),
                   ),
                   style: TextButton.styleFrom(
@@ -281,7 +281,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
                   },
                   child: const Text(
-                    "Chưa có tài khoản? Đăng ký ngay",
+                    "New here? Sign up",
                     style: TextStyle(color: primaryRed, fontSize: 15),
                   ),
                 ),

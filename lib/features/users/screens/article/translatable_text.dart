@@ -18,7 +18,9 @@ class TranslatableText extends StatelessWidget {
           .timeout(const Duration(seconds: 15));
       return result.text;
     } catch (_) {
-      throw Exception('Không dịch được. Kiểm tra mạng và thử lại.');
+      throw Exception(
+        'Could not translate. Check your connection and try again.',
+      );
     }
   }
 
@@ -27,12 +29,12 @@ class TranslatableText extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     if (user == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Vui lòng đăng nhập để lưu từ/đoạn.')),
+        const SnackBar(content: Text('Sign in to save words or passages.')),
       );
       return;
     }
     messenger.showSnackBar(
-      const SnackBar(content: Text('Đang dịch và lưu...')),
+      const SnackBar(content: Text('Translating and saving...')),
     );
     try {
       final translated = await _translate(selected);
@@ -53,14 +55,14 @@ class TranslatableText extends StatelessWidget {
           });
       messenger.hideCurrentSnackBar();
       messenger.showSnackBar(
-        const SnackBar(content: Text('Đã lưu vào Từ ngữ đã lưu.')),
+        const SnackBar(content: Text('Added to saved words.')),
       );
     } catch (_) {
       messenger.hideCurrentSnackBar();
       messenger.showSnackBar(
         const SnackBar(
           content: Text(
-            'Không lưu được. Kiểm tra mạng, quyền lưu hoặc chọn đoạn ngắn hơn.',
+            'Could not save. Check your connection or select a shorter passage.',
             style: TextStyle(color: Colors.red),
           ),
         ),
@@ -73,7 +75,7 @@ class TranslatableText extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Dịch sang tiếng Việt'),
+        title: const Text('Translate to Vietnamese'),
         content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,7 +94,7 @@ class TranslatableText extends StatelessWidget {
                   }
                   if (snapshot.hasError) {
                     return const Text(
-                      'Không dịch được. Kiểm tra mạng và thử lại.',
+                      'Could not translate. Check your connection and try again.',
                       style: TextStyle(color: Colors.red),
                     );
                   }
@@ -105,7 +107,7 @@ class TranslatableText extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Đóng'),
+            child: const Text('Close'),
           ),
         ],
       ),
@@ -125,7 +127,7 @@ class TranslatableText extends StatelessWidget {
         buttonItems: [
           if (selected.isNotEmpty)
             ContextMenuButtonItem(
-              label: 'Dịch',
+              label: 'Translate',
               onPressed: () {
                 editableTextState.hideToolbar();
                 _showTranslation(context, selected);
@@ -134,8 +136,8 @@ class TranslatableText extends StatelessWidget {
           if (selected.isNotEmpty)
             ContextMenuButtonItem(
               label: selected.split(RegExp(r'\s+')).length == 1
-                  ? 'Lưu từ'
-                  : 'Lưu đoạn',
+                  ? 'Save word'
+                  : 'Save passage',
               onPressed: () {
                 editableTextState.hideToolbar();
                 _saveSelection(context, selected);

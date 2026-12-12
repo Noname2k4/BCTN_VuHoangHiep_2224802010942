@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
@@ -16,18 +17,18 @@ class DashboardPage extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: _buildStatCard(
-                    "Khách",
-                    "4",
+                  child: _buildLiveStatCard(
+                    "Người dùng",
+                    "users",
                     Icons.people_alt_rounded,
                     Colors.blue,
                   ),
                 ),
                 const SizedBox(width: 15),
                 Expanded(
-                  child: _buildStatCard(
+                  child: _buildLiveStatCard(
                     "Bài viết",
-                    "10",
+                    "articles",
                     Icons.article_rounded,
                     Colors.deepPurple,
                   ),
@@ -137,6 +138,27 @@ class DashboardPage extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: _boxDecoration(),
       child: child,
+    );
+  }
+
+  Widget _buildLiveStatCard(
+    String title,
+    String collection,
+    IconData icon,
+    Color color,
+  ) {
+    return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      stream: FirebaseFirestore.instance.collection(collection).snapshots(),
+      builder: (context, snapshot) => _buildStatCard(
+        title,
+        snapshot.hasError
+            ? '--'
+            : snapshot.hasData
+            ? snapshot.data!.docs.length.toString()
+            : '...',
+        icon,
+        color,
+      ),
     );
   }
 

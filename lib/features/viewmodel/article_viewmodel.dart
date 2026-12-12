@@ -76,26 +76,30 @@ class ArticleViewModel {
         .where('categoryId', isEqualTo: categoryId)
         .get();
 
-    return snapshot.docs
-        .map((doc) => ArticleModel.fromFirestore(doc))
-        .where((article) => article.isVisible)
-        .where((a) => a.id != excludeId)
-        .take(5)
-        .toList();
+    final articles =
+        snapshot.docs
+            .map((doc) => ArticleModel.fromFirestore(doc))
+            .where((article) => article.isVisible && article.id != excludeId)
+            .toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
+    return articles.take(5).toList();
   }
 
-  // Get 10 random posts form firestore
-  Future<List<ArticleModel>> fetchRandomArticles({int limit = 15}) async {
+  // Get the newest visible articles, excluding the article being read.
+  Future<List<ArticleModel>> fetchNewestOtherArticles({
+    int limit = 3,
+    required String excludeId,
+  }) async {
     final snapshot = await FirebaseFirestore.instance
         .collection('articles')
         .get();
 
     final allArticles = snapshot.docs
         .map((doc) => ArticleModel.fromFirestore(doc))
-        .where((article) => article.isVisible)
+        .where((article) => article.isVisible && article.id != excludeId)
         .toList();
 
-    allArticles.shuffle();
+    allArticles.sort((a, b) => b.date.compareTo(a.date));
     return allArticles.take(limit).toList();
   }
 

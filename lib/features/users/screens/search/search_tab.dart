@@ -56,7 +56,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
       appBar: AppBar(
         title: const Text(
-          'Tìm kiếm bài báo',
+          'Search articles',
           style: TextStyle(
             color: Colors.white,
             fontSize: 20,
@@ -75,7 +75,7 @@ class _SearchScreenState extends State<SearchScreen> {
               controller: _searchController,
               style: TextStyle(color: cs.onSurface),
               decoration: InputDecoration(
-                hintText: 'Nhập từ khóa bài báo...',
+                hintText: 'Search by keyword...',
                 hintStyle: TextStyle(color: cs.onSurfaceVariant),
                 filled: true,
                 fillColor: cs.surface,
@@ -132,7 +132,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   : _results.isEmpty
                   ? Center(
                       child: Text(
-                        'Không có kết quả nào phù hợp',
+                        'No results found',
                         style: TextStyle(
                           color: cs.onSurfaceVariant,
                           fontSize: 16,
@@ -152,7 +152,7 @@ class _SearchScreenState extends State<SearchScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Có thể bạn sẽ thích',
+          'Recommended for you',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 18,

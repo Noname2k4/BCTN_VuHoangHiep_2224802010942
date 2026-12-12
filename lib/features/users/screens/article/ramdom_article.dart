@@ -4,11 +4,12 @@ import '../../../viewmodel/article_viewmodel.dart';
 import 'article_detail.dart';
 
 class RandomArticlesWidget extends StatelessWidget {
-  const RandomArticlesWidget({super.key});
+  final String currentArticleId;
+  const RandomArticlesWidget({super.key, required this.currentArticleId});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context); 
+    final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
     return Column(
@@ -17,7 +18,7 @@ class RandomArticlesWidget extends StatelessWidget {
         const SizedBox(height: 20),
 
         Text(
-          "Các nội dung khác",
+          "More to read",
           style: theme.textTheme.titleMedium?.copyWith(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -27,21 +28,21 @@ class RandomArticlesWidget extends StatelessWidget {
         const SizedBox(height: 10),
 
         FutureBuilder<List<ArticleModel>>(
-          future: ArticleViewModel().fetchRandomArticles(limit: 15),
+          future: ArticleViewModel().fetchNewestOtherArticles(
+            excludeId: currentArticleId,
+          ),
           builder: (context, snapshot) {
             if (!snapshot.hasData) {
               return Padding(
                 padding: const EdgeInsets.all(20),
-                child: CircularProgressIndicator(
-                  color: colors.primary,
-                ),
+                child: CircularProgressIndicator(color: colors.primary),
               );
             }
 
             final articles = snapshot.data!;
             if (articles.isEmpty) {
               return Text(
-                "Chưa có bài viết nào.",
+                "No articles yet.",
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -110,7 +111,7 @@ class RandomArticlesWidget extends StatelessWidget {
                               const SizedBox(height: 4),
 
                               Text(
-                                "Ngày: ${article.date.toLocal().toString().split(' ')[0]}",
+                                "Date: ${article.date.toLocal().toString().split(' ')[0]}",
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: colors.outline,
                                 ),

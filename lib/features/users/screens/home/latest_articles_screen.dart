@@ -15,12 +15,10 @@ class LatestArticlesScreen extends StatefulWidget {
   const LatestArticlesScreen({super.key});
 
   @override
-  State<LatestArticlesScreen> createState() =>
-      _LatestArticlesScreenState();
+  State<LatestArticlesScreen> createState() => _LatestArticlesScreenState();
 }
 
-class _LatestArticlesScreenState
-    extends State<LatestArticlesScreen> {
+class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
   final ArticleViewModel _viewModel = ArticleViewModel();
   final CategoryViewModel _categoryVM = CategoryViewModel();
 
@@ -37,16 +35,17 @@ class _LatestArticlesScreenState
   }
 
   Color _getCategoryColor(String categoryId) {
-    final index =
-        categoryId.hashCode.abs() % categoryColors.length;
+    final index = categoryId.hashCode.abs() % categoryColors.length;
     return categoryColors[index];
   }
 
   List<ArticleModel> _sortArticles(List<ArticleModel> articles) {
     final sorted = List<ArticleModel>.from(articles);
-    sorted.sort((a, b) => _sortType == ArticleSortType.newest
-        ? b.date.compareTo(a.date)
-        : a.date.compareTo(b.date));
+    sorted.sort(
+      (a, b) => _sortType == ArticleSortType.newest
+          ? b.date.compareTo(a.date)
+          : a.date.compareTo(b.date),
+    );
     return sorted;
   }
 
@@ -63,9 +62,7 @@ class _LatestArticlesScreenState
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ArticleDetail(article: article),
-      ),
+      MaterialPageRoute(builder: (_) => ArticleDetail(article: article)),
     );
   }
 
@@ -92,11 +89,11 @@ class _LatestArticlesScreenState
                 itemBuilder: (context) => const [
                   PopupMenuItem(
                     value: ArticleSortType.newest,
-                    child: Text('Mới nhất'),
+                    child: Text('Newest first'),
                   ),
                   PopupMenuItem(
                     value: ArticleSortType.oldest,
-                    child: Text('Cũ nhất'),
+                    child: Text('Oldest first'),
                   ),
                 ],
               ),
@@ -106,15 +103,11 @@ class _LatestArticlesScreenState
               child: FutureBuilder<List<ArticleModel>>(
                 future: _futureArticles,
                 builder: (context, snapshot) {
-                  if (snapshot.connectionState ==
-                      ConnectionState.waiting) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
                   }
 
-                  final articles =
-                      _sortArticles(snapshot.data ?? []);
+                  final articles = _sortArticles(snapshot.data ?? []);
                   final featured = articles.take(8).toList();
                   final rest = articles.skip(8).toList();
 
@@ -128,8 +121,7 @@ class _LatestArticlesScreenState
                       const SizedBox(height: 24),
 
                       ...rest.map(
-                        (article) =>
-                            _buildCompactArticle(theme, article),
+                        (article) => _buildCompactArticle(theme, article),
                       ),
                     ],
                   );
@@ -142,12 +134,8 @@ class _LatestArticlesScreenState
     );
   }
 
-  Widget _buildCompactArticle(
-    ThemeData theme,
-    ArticleModel article,
-  ) {
-    final categoryColor =
-        _getCategoryColor(article.categoryId);
+  Widget _buildCompactArticle(ThemeData theme, ArticleModel article) {
+    final categoryColor = _getCategoryColor(article.categoryId);
 
     return InkWell(
       onTap: () => _openDetail(article),
@@ -188,8 +176,7 @@ class _LatestArticlesScreenState
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
-                      color: theme.colorScheme.onSurface
-                          .withOpacity(0.6),
+                      color: theme.colorScheme.onSurface.withOpacity(0.6),
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -197,21 +184,16 @@ class _LatestArticlesScreenState
                   Row(
                     children: [
                       Text(
-                        article.date
-                            .toLocal()
-                            .toString()
-                            .split(' ')[0],
+                        article.date.toLocal().toString().split(' ')[0],
                         style: TextStyle(
                           fontSize: 11,
-                          color: theme.colorScheme.onSurface
-                              .withOpacity(0.5),
+                          color: theme.colorScheme.onSurface.withOpacity(0.5),
                         ),
                       ),
                       const SizedBox(width: 10),
 
                       FutureBuilder<int>(
-                        future:
-                            _viewModel.getCommentCount(article.id),
+                        future: _viewModel.getCommentCount(article.id),
                         builder: (context, snapshot) {
                           final count = snapshot.data ?? 0;
                           return Row(
@@ -219,8 +201,9 @@ class _LatestArticlesScreenState
                               Icon(
                                 Icons.comment_outlined,
                                 size: 13,
-                                color: theme.colorScheme.onSurface
-                                    .withOpacity(0.5),
+                                color: theme.colorScheme.onSurface.withOpacity(
+                                  0.5,
+                                ),
                               ),
                               const SizedBox(width: 4),
                               Text(
@@ -247,8 +230,7 @@ class _LatestArticlesScreenState
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          _categoryVM
-                              .getCategoryTitle(article.categoryId),
+                          _categoryVM.getCategoryTitle(article.categoryId),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,

@@ -35,7 +35,7 @@ class ArticleDetailBottomMenu extends StatelessWidget {
               color: Theme.of(context).iconTheme.color,
             ),
             title: Text(
-              "Tóm tắt nội dung bằng AI",
+              "AI summary",
               style: TextStyle(
                 color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
@@ -49,7 +49,7 @@ class ArticleDetailBottomMenu extends StatelessWidget {
               color: Theme.of(context).iconTheme.color,
             ),
             title: Text(
-              "Chia sẻ bài viết",
+              "Share article",
               style: TextStyle(
                 color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
@@ -63,7 +63,7 @@ class ArticleDetailBottomMenu extends StatelessWidget {
               color: Theme.of(context).iconTheme.color,
             ),
             title: Text(
-              "Lưu bài",
+              "Save article",
               style: TextStyle(
                 color: Theme.of(context).textTheme.bodyMedium!.color,
               ),

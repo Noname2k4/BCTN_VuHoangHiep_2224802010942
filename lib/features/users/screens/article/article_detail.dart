@@ -27,6 +27,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
   final SpeechViewModel _speechVM = SpeechViewModel();
 
   String? _summary;
+  String _summaryLanguage = 'vi';
   bool _isSummarizing = false;
 
   @override
@@ -44,7 +45,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
       article.content,
     ].map(articleShareText).where((text) => text.isNotEmpty).toList();
     // Description may already be repeated verbatim as the full content.
-    final content = [...sections.toSet(), 'Nguồn: Newss'].join('\n\n');
+    final content = [...sections.toSet(), 'Source: Newss'].join('\n\n');
     final box = context.findRenderObject() as RenderBox?;
     try {
       await Share.share(
@@ -59,7 +60,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Không chia sẻ được bài viết. Vui lòng thử lại.',
+            'Could not share this article. Try again.',
             style: TextStyle(color: Colors.red),
           ),
         ),
@@ -69,6 +70,23 @@ class _ArticleDetailState extends State<ArticleDetail> {
 
   Future<void> _summarizeArticle() async {
     if (_isSummarizing) return;
+    final language = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Summary language'),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, 'en'),
+            child: const Text('English'),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, 'vi'),
+            child: const Text('Vietnamese'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || language == null || _isSummarizing) return;
     setState(() => _isSummarizing = true);
 
     final content = widget.article.content.isNotEmpty
@@ -78,21 +96,23 @@ class _ArticleDetailState extends State<ArticleDetail> {
     try {
       final result = await _aiVM.summarizeContent(
         "${widget.article.title}\n${widget.article.description}\n$content",
+        language: language,
       );
 
       if (!mounted) return;
       setState(() {
         _summary = result;
+        _summaryLanguage = language;
       });
 
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text("Đã tóm tắt bài viết!")));
+      ).showSnackBar(const SnackBar(content: Text("Summary ready")));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text("Có lỗi xảy ra khi tóm tắt: $e")));
+      ).showSnackBar(SnackBar(content: Text("Could not summarize: $e")));
     } finally {
       if (mounted) setState(() => _isSummarizing = false);
     }
@@ -102,7 +122,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Vui lòng đăng nhập để lưu bài.")),
+        const SnackBar(content: Text("Sign in to save articles.")),
       );
       return;
     }
@@ -111,7 +131,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
 
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text("Đã lưu bài viết!")));
+    ).showSnackBar(const SnackBar(content: Text("Article saved")));
   }
 
   void _showBottomMenu() {
@@ -242,8 +262,10 @@ class _ArticleDetailState extends State<ArticleDetail> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "Tóm tắt nội dung:",
+                        Text(
+                          _summaryLanguage == 'en'
+                              ? 'Summary (English)'
+                              : 'Summary (Vietnamese)',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
@@ -275,11 +297,11 @@ class _ArticleDetailState extends State<ArticleDetail> {
 
                 ArticleCommentsWidget(article: article),
                 RelatedArticlesWidget(
-                  categoryId: widget.article.categoryId,
+                  categoryId: article.categoryId,
                   currentArticleId: widget.article.id,
                 ),
 
-                RandomArticlesWidget(),
+                RandomArticlesWidget(currentArticleId: article.id),
               ],
             ),
           ),
@@ -296,7 +318,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "Đang tóm tắt nội dung...",
+                      "Creating summary...",
                       style: TextStyle(
                         color: Theme.of(context).textTheme.bodyLarge!.color,
                         fontSize: 18,

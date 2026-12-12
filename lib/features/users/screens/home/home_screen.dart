@@ -118,11 +118,11 @@ class _HomeScreenState extends State<HomeScreen> {
                           : null,
                     ),
                     accountName: Text(
-                      user?.fullName ?? 'Chưa đăng nhập',
+                      user?.fullName ?? 'Guest',
                       style: const TextStyle(color: Colors.white),
                     ),
                     accountEmail: Text(
-                      user?.email ?? 'Đăng nhập để trải nghiệm nhiều hơn',
+                      user?.email ?? 'Sign in for more features',
                       style: const TextStyle(color: Colors.white),
                     ),
                   );
@@ -132,7 +132,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 0, 8),
                 child: Text(
-                  "Cài đặt",
+                  "Settings",
                   style: TextStyle(
                     color: colorScheme.onSurface,
                     fontWeight: FontWeight.w600,
@@ -146,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: colorScheme.onSurface,
                 ),
                 title: Text(
-                  "Thông báo",
+                  "Notifications",
                   style: TextStyle(color: colorScheme.onSurface),
                 ),
                 onTap: () {
@@ -161,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               SwitchListTile(
                 title: Text(
-                  "Chế độ tối",
+                  "Dark mode",
                   style: TextStyle(color: colorScheme.onSurface),
                 ),
                 secondary: Icon(
@@ -199,22 +199,22 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home_work_outlined),
             activeIcon: Icon(Icons.home_work_rounded),
-            label: "Trang chủ",
+            label: "Home",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.view_list_outlined),
             activeIcon: Icon(Icons.view_list),
-            label: "Chủ đề",
+            label: "Categories",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.bookmark_outline),
             activeIcon: Icon(Icons.bookmark),
-            label: "Đã lưu",
+            label: "Saved",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
             activeIcon: Icon(Icons.person),
-            label: "Tôi",
+            label: "Profile",
           ),
         ],
       ),

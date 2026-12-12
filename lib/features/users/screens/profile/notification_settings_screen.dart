@@ -20,7 +20,7 @@ class _NotificationSettingsScreenState
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Cài đặt thông báo',
+          'Notification settings',
           style: TextStyle(
             color: Colors.white,
             fontSize: 20,
@@ -35,7 +35,7 @@ class _NotificationSettingsScreenState
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            "Thông báo chung",
+            "General",
             style: Theme.of(
               context,
             ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.bold),
@@ -43,7 +43,7 @@ class _NotificationSettingsScreenState
 
           SwitchListTile(
             title: Text(
-              "Bật thông báo",
+              "Enable notifications",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             value: allowNotification,
@@ -57,7 +57,7 @@ class _NotificationSettingsScreenState
           const Divider(height: 30),
 
           Text(
-            "Tùy chọn thông báo",
+            "Preferences",
             style: Theme.of(
               context,
             ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.bold),
@@ -65,11 +65,11 @@ class _NotificationSettingsScreenState
 
           SwitchListTile(
             title: Text(
-              "Tin tức hằng ngày",
+              "Daily news",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             subtitle: Text(
-              "Gửi gợi ý bài báo mỗi buổi sáng",
+              "Get article recommendations every morning",
               style: Theme.of(context).textTheme.bodySmall,
             ),
             value: dailyNews,
@@ -80,11 +80,11 @@ class _NotificationSettingsScreenState
 
           SwitchListTile(
             title: Text(
-              "Tin nóng (Breaking News)",
+              "Breaking news",
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             subtitle: Text(
-              "Nhận thông báo khi có sự kiện quan trọng",
+              "Get alerts for major events",
               style: Theme.of(context).textTheme.bodySmall,
             ),
             value: breakingNews,
@@ -100,7 +100,7 @@ class _NotificationSettingsScreenState
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text("Đã lưu cài đặt"),
+                    content: Text("Settings saved"),
                     duration: Duration(seconds: 2),
                   ),
                 );
@@ -113,7 +113,7 @@ class _NotificationSettingsScreenState
                 ),
               ),
               child: const Text(
-                "Lưu cài đặt",
+                "Save settings",
                 style: TextStyle(color: Colors.white, fontSize: 18),
               ),
             ),

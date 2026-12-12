@@ -18,7 +18,7 @@ class NotificationScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: const Color(0xFF015E53),
         title: const Text(
-          "Thông báo",
+          "Notifications",
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -36,12 +36,12 @@ class NotificationScreen extends StatelessWidget {
               Map<String, List<ArticleModel>> groupedArticles = {};
 
               if (todayArticles.isNotEmpty) {
-                groupedArticles["Hôm nay"] = todayArticles;
+                groupedArticles["Today"] = todayArticles;
               }
 
               for (var article in previousArticles) {
                 final daysAgo = DateTime.now().difference(article.date).inDays;
-                final label = "$daysAgo ngày trước";
+                final label = "$daysAgo days ago";
                 groupedArticles.putIfAbsent(label, () => []).add(article);
               }
 
@@ -52,28 +52,33 @@ class NotificationScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                       label,
-                      style: theme.textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 );
 
-                final isTodayGroup = (label == "Hôm nay");
+                final isTodayGroup = (label == "Today");
 
                 notificationWidgets.addAll(
-                  articles.map((article) => _buildNotificationTile(
-                        article,
-                        theme,
-                        context,
-                        isTodayGroup,
-                      )),
+                  articles.map(
+                    (article) => _buildNotificationTile(
+                      article,
+                      theme,
+                      context,
+                      isTodayGroup,
+                    ),
+                  ),
                 );
               });
 
               if (notificationWidgets.isEmpty) {
                 return Center(
-                  child: Text("No notifications",
-                      style: theme.textTheme.bodyMedium),
+                  child: Text(
+                    "No notifications",
+                    style: theme.textTheme.bodyMedium,
+                  ),
                 );
               }
 
@@ -105,9 +110,7 @@ class NotificationScreen extends StatelessWidget {
             vertical: isTodayGroup ? 2 : 0,
           ),
           child: Padding(
-            padding: EdgeInsets.only(
-              top: isTodayGroup ? 16 : 0,
-            ),
+            padding: EdgeInsets.only(top: isTodayGroup ? 16 : 0),
             child: ListTile(
               contentPadding: const EdgeInsets.symmetric(vertical: 4),
               leading: article.image.isNotEmpty
@@ -120,8 +123,11 @@ class NotificationScreen extends StatelessWidget {
                         fit: BoxFit.cover,
                       ),
                     )
-                  : const Icon(Icons.notifications,
-                      color: Color(0xFF015E53), size: 48),
+                  : const Icon(
+                      Icons.notifications,
+                      color: Color(0xFF015E53),
+                      size: 48,
+                    ),
               title: Text(
                 article.title,
                 style: theme.textTheme.bodyLarge?.copyWith(
@@ -132,9 +138,7 @@ class NotificationScreen extends StatelessWidget {
               ),
               subtitle: Text(
                 _formatTimeAgo(article.date),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  fontSize: 12,
-                ),
+                style: theme.textTheme.bodyMedium?.copyWith(fontSize: 12),
               ),
               onTap: () {
                 Navigator.push(
@@ -153,7 +157,7 @@ class NotificationScreen extends StatelessWidget {
             top: 0,
             right: 16,
             child: Text(
-              "Bài viết mới",
+              "New articles",
               style: TextStyle(
                 color: Colors.red,
                 fontSize: 14,

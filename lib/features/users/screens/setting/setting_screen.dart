@@ -18,7 +18,7 @@ class AppSettingsScreen extends StatelessWidget {
         backgroundColor: const Color(0xFF015E53),
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
-          'Cài đặt ứng dụng',
+          'Settings',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       ),
@@ -28,7 +28,7 @@ class AppSettingsScreen extends StatelessWidget {
           _buildSettingItem(
             context,
             icon: Icons.dark_mode_outlined,
-            title: 'Chế độ tối',
+            title: 'Dark mode',
             trailing: Switch(
               activeThumbColor: const Color(0xFF015E53),
               value: isDarkMode,
@@ -42,7 +42,7 @@ class AppSettingsScreen extends StatelessWidget {
           _buildSettingItem(
             context,
             icon: Icons.notifications_outlined,
-            title: 'Thông báo',
+            title: 'Notifications',
             onTap: () {
               Navigator.push(
                 context,
@@ -58,14 +58,14 @@ class AppSettingsScreen extends StatelessWidget {
           _buildSettingItem(
             context,
             icon: Icons.info_outline,
-            title: 'Về ứng dụng',
+            title: 'About',
             onTap: () {
               showAboutDialog(
                 context: context,
                 applicationName: 'News App',
                 applicationVersion: '1.0.0',
                 applicationLegalese:
-                    'Ứng dụng cập nhật tin tức thế hệ mới, mang đến dòng chảy thông tin nóng hổi và chính xác được tối ưu hóa theo thời gian thực. Với tốc độ truyền tải chớp nhoáng và giao diện hiện đại, ứng dụng giúp bạn bắt trọn mọi biến động của thế giới để luôn là người dẫn đầu xu hướng',
+                    'Stay informed with the latest news from around the world.',
               );
             },
           ),

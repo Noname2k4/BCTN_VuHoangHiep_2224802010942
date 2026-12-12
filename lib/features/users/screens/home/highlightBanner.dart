@@ -141,7 +141,7 @@ class _HighlightBannerState extends State<HighlightBanner> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: const Text(
-                        "Tin mới",
+                        "Latest news",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 14,

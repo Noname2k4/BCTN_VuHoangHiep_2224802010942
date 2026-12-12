@@ -106,6 +106,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             _drawerItem(Icons.dashboard, "Dashboard", 0),
             _drawerItem(Icons.grid_view, "Quản lý danh mục", 1),
             _drawerItem(Icons.article, "Quản lý bài viết", 2),
+            _drawerItem(Icons.comment_outlined, "Quản lý bình luận", 4),
             if (context
                     .watch<AuthenViewModel>()
                     .currentUser
@@ -113,8 +114,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     .toLowerCase() ==
                 'admin')
               _drawerItem(Icons.person, "Quản lý người dùng", 3),
-
-            _drawerItem(Icons.comment_outlined, "Quản lý bình luận", 4),
 
             const Spacer(),
             const Padding(

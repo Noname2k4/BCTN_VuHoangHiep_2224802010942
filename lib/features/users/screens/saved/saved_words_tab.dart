@@ -17,7 +17,7 @@ class SavedWordsTab extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Không xóa được. Vui lòng thử lại.',
+            'Could not delete. Try again.',
             style: TextStyle(color: Colors.red),
           ),
         ),
@@ -29,7 +29,7 @@ class SavedWordsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) {
-      return const Center(child: Text('Vui lòng đăng nhập để xem từ đã lưu.'));
+      return const Center(child: Text('Sign in to view saved words.'));
     }
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: FirebaseFirestore.instance
@@ -42,7 +42,7 @@ class SavedWordsTab extends StatelessWidget {
         if (snapshot.hasError) {
           return const Center(
             child: Text(
-              'Không tải được từ đã lưu. Vui lòng thử lại.',
+              'Could not load saved words. Try again.',
               style: TextStyle(color: Colors.red),
             ),
           );
@@ -52,9 +52,7 @@ class SavedWordsTab extends StatelessWidget {
         }
         final words = snapshot.data!.docs;
         if (words.isEmpty) {
-          return const Center(
-            child: Text('Chưa có từ hoặc đoạn nào được lưu.'),
-          );
+          return const Center(child: Text('No saved words or passages yet.'));
         }
         return ListView.separated(
           padding: const EdgeInsets.all(16),
@@ -74,11 +72,11 @@ class SavedWordsTab extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(child: Text(data['translation'] as String? ?? '')),
                 PopupMenuButton<String>(
-                  tooltip: 'Tùy chọn',
+                  tooltip: 'Options',
                   icon: const Icon(Icons.more_vert),
                   itemBuilder: (_) => const [
-                    PopupMenuItem(value: 'edit', child: Text('Chỉnh sửa')),
-                    PopupMenuItem(value: 'delete', child: Text('Xóa')),
+                    PopupMenuItem(value: 'edit', child: Text('Edit')),
+                    PopupMenuItem(value: 'delete', child: Text('Delete')),
                   ],
                   onSelected: (action) {
                     if (action == 'delete') {
@@ -134,7 +132,7 @@ class _EditWordDialogState extends State<_EditWordDialog> {
   Future<void> _save() async {
     final text = _controller.text.trim();
     if (text.isEmpty) {
-      setState(() => _error = 'Vui lòng nhập từ hoặc đoạn cần lưu.');
+      setState(() => _error = 'Enter a word or passage to save.');
       return;
     }
     setState(() {
@@ -152,7 +150,7 @@ class _EditWordDialogState extends State<_EditWordDialog> {
       if (mounted) Navigator.pop(context);
     } catch (_) {
       if (mounted)
-        setState(() => _error = 'Không dịch hoặc lưu được. Vui lòng thử lại.');
+        setState(() => _error = 'Could not translate or save. Try again.');
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -162,7 +160,7 @@ class _EditWordDialogState extends State<_EditWordDialog> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_saving,
     child: AlertDialog(
-      title: const Text('Chỉnh sửa từ/đoạn'),
+      title: const Text('Edit word or passage'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -173,10 +171,10 @@ class _EditWordDialogState extends State<_EditWordDialog> {
               enabled: !_saving,
               minLines: 1,
               maxLines: 6,
-              decoration: const InputDecoration(labelText: 'Tiếng Anh'),
+              decoration: const InputDecoration(labelText: 'English'),
             ),
             const SizedBox(height: 12),
-            const Text('Bản dịch tiếng Việt sẽ tự cập nhật khi lưu.'),
+            const Text('The Vietnamese translation updates when you save.'),
             if (_error != null)
               Text(_error!, style: const TextStyle(color: Colors.red)),
           ],
@@ -185,11 +183,11 @@ class _EditWordDialogState extends State<_EditWordDialog> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.pop(context),
-          child: const Text('Hủy'),
+          child: const Text('Cancel'),
         ),
         TextButton(
           onPressed: _saving ? null : _save,
-          child: Text(_saving ? 'Đang dịch và lưu...' : 'Lưu'),
+          child: Text(_saving ? 'Translating and saving...' : 'Save'),
         ),
       ],
     ),

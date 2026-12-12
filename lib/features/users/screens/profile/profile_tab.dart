@@ -27,7 +27,7 @@ class ProfileTab extends StatelessWidget {
     if (user == null) {
       return Center(
         child: Text(
-          "Không có thông tin người dùng",
+          "Profile unavailable",
           style: textTheme.bodyMedium?.copyWith(color: colors.onSurface),
         ),
       );
@@ -72,7 +72,7 @@ class ProfileTab extends StatelessWidget {
                   _buildMenuItem(
                     context: context,
                     icon: Icons.person_outline,
-                    title: 'Chỉnh sửa thông tin cá nhân',
+                    title: 'Edit profile',
                     onTap: () {
                       Navigator.push(
                         context,
@@ -85,7 +85,7 @@ class ProfileTab extends StatelessWidget {
                   _buildMenuItem(
                     context: context,
                     icon: Icons.lock_outline,
-                    title: 'Đổi mật khẩu',
+                    title: 'Change password',
                     onTap: () {
                       Navigator.push(
                         context,
@@ -98,7 +98,7 @@ class ProfileTab extends StatelessWidget {
                   _buildMenuItem(
                     context: context,
                     icon: Icons.history,
-                    title: 'Lịch sử đọc báo',
+                    title: 'Reading history',
                     onTap: () {
                       final userId = user.uid;
 
@@ -113,7 +113,7 @@ class ProfileTab extends StatelessWidget {
                   _buildMenuItem(
                     context: context,
                     icon: Icons.settings_outlined,
-                    title: 'Cài đặt ứng dụng',
+                    title: 'Settings',
                     onTap: () {
                       Navigator.push(
                         context,
@@ -128,7 +128,7 @@ class ProfileTab extends StatelessWidget {
                     _buildMenuItem(
                       context: context,
                       icon: Icons.admin_panel_settings_outlined,
-                      title: 'Quay lại chế độ quản trị',
+                      title: 'Admin dashboard',
                       onTap: () {
                         Navigator.of(context).pushAndRemoveUntil(
                           MaterialPageRoute(
@@ -141,7 +141,7 @@ class ProfileTab extends StatelessWidget {
                   _buildMenuItem(
                     context: context,
                     icon: Icons.logout,
-                    title: 'Đăng xuất',
+                    title: 'Sign out',
                     color: Colors.red,
                     onTap: () async {
                       final confirm = await showDialog<bool>(
@@ -156,14 +156,14 @@ class ProfileTab extends StatelessWidget {
                               borderRadius: BorderRadius.circular(16),
                             ),
                             title: Text(
-                              "Xác nhận đăng xuất",
+                              "Sign out",
                               style: dialogText.titleLarge?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: dialogColors.onSurface,
                               ),
                             ),
                             content: Text(
-                              "Bạn có chắc chắn muốn đăng xuất không?",
+                              "Are you sure you want to sign out?",
                               style: dialogText.bodyMedium?.copyWith(
                                 color: dialogColors.onSurfaceVariant,
                               ),
@@ -173,14 +173,14 @@ class ProfileTab extends StatelessWidget {
                               TextButton(
                                 onPressed: () => Navigator.pop(ctx, false),
                                 child: Text(
-                                  "Hủy",
+                                  "Cancel",
                                   style: TextStyle(color: dialogColors.outline),
                                 ),
                               ),
                               TextButton(
                                 onPressed: () => Navigator.pop(ctx, true),
                                 child: Text(
-                                  "Đăng xuất",
+                                  "Sign out",
                                   style: TextStyle(color: dialogColors.primary),
                                 ),
                               ),

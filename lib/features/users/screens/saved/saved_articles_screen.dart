@@ -17,8 +17,8 @@ class SavedArticlesScreen extends StatelessWidget {
         toolbarHeight: 0,
         bottom: const TabBar(
           tabs: [
-            Tab(text: 'Bài báo đã lưu'),
-            Tab(text: 'Từ ngữ đã lưu'),
+            Tab(text: 'Articles'),
+            Tab(text: 'Words'),
           ],
         ),
       ),
@@ -71,7 +71,7 @@ class _SavedArticlesScreenState extends State<_SavedArticlesList> {
                 ListTile(
                   leading: Icon(Icons.bookmark_remove, color: colors.error),
                   title: Text(
-                    'Bỏ lưu bài viết',
+                    'Unsave article',
                     style: textTheme.bodyLarge?.copyWith(
                       color: colors.error,
                       fontWeight: FontWeight.w500,
@@ -83,7 +83,9 @@ class _SavedArticlesScreenState extends State<_SavedArticlesList> {
 
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Đã bỏ lưu bài viết')),
+                        const SnackBar(
+                          content: Text('Article removed from saved'),
+                        ),
                       );
                     }
                   },
@@ -107,7 +109,7 @@ class _SavedArticlesScreenState extends State<_SavedArticlesList> {
         backgroundColor: colors.surface,
         body: Center(
           child: Text(
-            "Vui lòng đăng nhập để xem bài đã lưu",
+            "Sign in to view saved articles",
             style: textTheme.bodyMedium?.copyWith(color: colors.onSurface),
           ),
         ),
@@ -130,7 +132,7 @@ class _SavedArticlesScreenState extends State<_SavedArticlesList> {
           if (favIds.isEmpty) {
             return Center(
               child: Text(
-                "Chưa có bài viết nào được lưu.",
+                "No saved articles yet.",
                 style: textTheme.bodyMedium?.copyWith(color: colors.onSurface),
               ),
             );
@@ -152,7 +154,7 @@ class _SavedArticlesScreenState extends State<_SavedArticlesList> {
               if (savedArticles.isEmpty) {
                 return Center(
                   child: Text(
-                    "Không tìm thấy bài viết.",
+                    "Article not found.",
                     style: textTheme.bodyMedium?.copyWith(
                       color: colors.onSurface,
                     ),
