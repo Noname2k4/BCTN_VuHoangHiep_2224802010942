@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../models/article_model.dart';
+import '../../models/category_model.dart';
 import '../../models/comment_model.dart';
 import '../../viewmodel/authen_viewmodel.dart';
 import '../../viewmodel/comment_viewmodel.dart';
@@ -15,8 +16,21 @@ bool _canModerate(BuildContext context) {
       ['admin', 'mod'].contains(user.role.toLowerCase());
 }
 
-class CommentManagerPage extends StatelessWidget {
+class CommentManagerPage extends StatefulWidget {
   const CommentManagerPage({super.key});
+
+  @override
+  State<CommentManagerPage> createState() => _CommentManagerPageState();
+}
+
+class _CommentManagerPageState extends State<CommentManagerPage> {
+  String? _selectedCategoryId;
+  final _categoryStream = FirebaseFirestore.instance
+      .collection('categories')
+      .snapshots();
+  final _articleStream = FirebaseFirestore.instance
+      .collection('articles')
+      .snapshots();
 
   @override
   Widget build(BuildContext context) {
@@ -31,11 +45,45 @@ class CommentManagerPage extends StatelessWidget {
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
         ),
+        StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+          stream: _categoryStream,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return const Text('Không tải được danh mục.');
+            }
+            final categories =
+                snapshot.data?.docs.map(CategoryModel.fromFirestore).toList() ??
+                <CategoryModel>[];
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Row(
+                children: [
+                  ChoiceChip(
+                    label: const Text('Tất cả'),
+                    selected: _selectedCategoryId == null,
+                    onSelected: (_) =>
+                        setState(() => _selectedCategoryId = null),
+                  ),
+                  ...categories.map(
+                    (category) => Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: ChoiceChip(
+                        label: Text(category.title),
+                        selected: _selectedCategoryId == category.id,
+                        onSelected: (_) =>
+                            setState(() => _selectedCategoryId = category.id),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
         Expanded(
           child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-            stream: FirebaseFirestore.instance
-                .collection('articles')
-                .snapshots(),
+            stream: _articleStream,
             builder: (context, snapshot) {
               if (snapshot.hasError)
                 return const Center(
@@ -47,7 +95,14 @@ class CommentManagerPage extends StatelessWidget {
               if (!snapshot.hasData)
                 return const Center(child: CircularProgressIndicator());
               final articles =
-                  snapshot.data!.docs.map(ArticleModel.fromFirestore).toList()
+                  snapshot.data!.docs
+                      .map(ArticleModel.fromFirestore)
+                      .where(
+                        (article) =>
+                            _selectedCategoryId == null ||
+                            article.categoryId == _selectedCategoryId,
+                      )
+                      .toList()
                     ..sort((a, b) => b.date.compareTo(a.date));
               if (articles.isEmpty)
                 return const Center(child: Text('Chưa có bài viết nào.'));

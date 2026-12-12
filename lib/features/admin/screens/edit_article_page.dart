@@ -7,10 +7,7 @@ import '../../viewmodel/category_viewmodel.dart';
 class EditArticlePage extends StatefulWidget {
   final ArticleModel article;
 
-  const EditArticlePage({
-    super.key,
-    required this.article,
-  });
+  const EditArticlePage({super.key, required this.article});
 
   @override
   State<EditArticlePage> createState() => _EditArticlePageState();
@@ -32,6 +29,7 @@ class _EditArticlePageState extends State<EditArticlePage> {
   String? _selectedCategoryId;
 
   bool _isSaving = false;
+  bool _isLoadingCategories = true;
 
   @override
   void initState() {
@@ -55,9 +53,9 @@ class _EditArticlePageState extends State<EditArticlePage> {
     setState(() {
       _categories = data;
       if (!_categories.any((c) => c.id == _selectedCategoryId)) {
-        _selectedCategoryId =
-            _categories.isNotEmpty ? _categories.first.id : null;
+        _selectedCategoryId = null;
       }
+      _isLoadingCategories = false;
     });
   }
 
@@ -77,6 +75,8 @@ class _EditArticlePageState extends State<EditArticlePage> {
     setState(() => _isSaving = true);
 
     try {
+      final categoryId =
+          _selectedCategoryId ?? await _categoryVM.ensureOtherCategory();
       await _articleVM.updateArticle(
         articleId: widget.article.id,
         title: _titleCtrl.text.trim(),
@@ -84,19 +84,20 @@ class _EditArticlePageState extends State<EditArticlePage> {
         content: _contentCtrl.text.trim(),
         image: _imageCtrl.text.trim(),
         contentImage: _contentImageCtrl.text.trim(),
-        categoryId: _selectedCategoryId,
+        categoryId: categoryId == widget.article.categoryId ? null : categoryId,
       );
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Cập nhật thành công')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Cập nhật thành công')));
         Navigator.pop(context, true);
       }
     } catch (_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Lỗi khi cập nhật')),
-      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Lỗi khi cập nhật')));
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -116,103 +117,115 @@ class _EditArticlePageState extends State<EditArticlePage> {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _section(
-              title: 'Thông tin cơ bản',
-              children: [
-                _input(_titleCtrl, 'Tiêu đề', minLines: 2),
-                _input(_descCtrl, 'Mô tả ngắn', minLines: 3),
-                _input(_contentCtrl, 'Nội dung bài viết', minLines: 8, maxLines: 16),
-              ],
-            ),
-
-            _section(
-              title: 'Danh mục',
-              children: [
-                DropdownButtonFormField<String>(
-                  initialValue: _selectedCategoryId,
-                  items: _categories
-                      .map(
-                        (c) => DropdownMenuItem(
-                          value: c.id,
-                          child: Text(c.title),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    setState(() => _selectedCategoryId = value);
-                  },
-                  decoration: InputDecoration(
-                    labelText: 'Chọn danh mục',
-                    filled: true,
-                    fillColor: Colors.grey.shade100,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
+      body: _isLoadingCategories
+          ? const Center(child: CircularProgressIndicator())
+          : Form(
+              key: _formKey,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  _section(
+                    title: 'Thông tin cơ bản',
+                    children: [
+                      _input(_titleCtrl, 'Tiêu đề', minLines: 2),
+                      _input(_descCtrl, 'Mô tả ngắn', minLines: 3),
+                      _input(
+                        _contentCtrl,
+                        'Nội dung bài viết',
+                        minLines: 8,
+                        maxLines: 16,
+                      ),
+                    ],
                   ),
-                  validator: (v) =>
-                      v == null ? 'Vui lòng chọn danh mục' : null,
-                ),
-              ],
-            ),
 
-            _section(
-              title: 'Hình ảnh',
-              children: [
-                _input(_imageCtrl, 'Ảnh đại diện (URL)'),
-                if (_imageCtrl.text.isNotEmpty)
-                  _imagePreview(_imageCtrl.text),
-                const SizedBox(height: 12),
-                _input(_contentImageCtrl, 'Ảnh nội dung (URL)'),
-                if (_contentImageCtrl.text.isNotEmpty)
-                  _imagePreview(_contentImageCtrl.text),
-              ],
-            ),
-            const SizedBox(height: 24),
-
-            ElevatedButton(
-              onPressed: _isSaving ? null : _save,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
-                foregroundColor: Colors.white,
-                minimumSize: const Size.fromHeight(48),
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-              child: _isSaving
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
+                  _section(
+                    title: 'Danh mục',
+                    children: [
+                      DropdownButtonFormField<String>(
+                        initialValue: _selectedCategoryId,
+                        items: [
+                          const DropdownMenuItem<String>(
+                            value: '',
+                            child: Text('Chọn danh mục'),
+                          ),
+                          ..._categories
+                              .map(
+                                (c) => DropdownMenuItem(
+                                  value: c.id,
+                                  child: Text(c.title),
+                                ),
+                              )
+                              .toList(),
+                        ],
+                        onChanged: (value) {
+                          setState(
+                            () => _selectedCategoryId = value == ''
+                                ? null
+                                : value,
+                          );
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Chọn danh mục',
+                          filled: true,
+                          fillColor: Colors.grey.shade100,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
                       ),
-                    )
-                  : const Text(
-                      'Lưu thay đổi',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                    ],
+                  ),
+
+                  _section(
+                    title: 'Hình ảnh',
+                    children: [
+                      _input(_imageCtrl, 'Ảnh đại diện (URL)'),
+                      if (_imageCtrl.text.isNotEmpty)
+                        _imagePreview(_imageCtrl.text),
+                      const SizedBox(height: 12),
+                      _input(_contentImageCtrl, 'Ảnh nội dung (URL)'),
+                      if (_contentImageCtrl.text.isNotEmpty)
+                        _imagePreview(_contentImageCtrl.text),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+
+                  ElevatedButton(
+                    onPressed: _isSaving ? null : _save,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.black,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size.fromHeight(48),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
+                    child: _isSaving
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text(
+                            'Lưu thay đổi',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                  ),
+                ],
+              ),
             ),
-          ],
-        ),
-      ),
     );
   }
 
-  Widget _section({
-    required String title,
-    required List<Widget> children,
-  }) {
+  Widget _section({required String title, required List<Widget> children}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.all(16),
@@ -232,10 +245,7 @@ class _EditArticlePageState extends State<EditArticlePage> {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           ...children,
@@ -266,7 +276,9 @@ class _EditArticlePageState extends State<EditArticlePage> {
           ),
         ),
         validator: (v) =>
-            v == null || v.isEmpty ? 'Không được để trống' : null,
+            identical(ctrl, _titleCtrl) && (v == null || v.trim().isEmpty)
+            ? 'Không được để trống'
+            : null,
       ),
     );
   }

@@ -24,7 +24,7 @@ class _CategoryManagerPageState extends State<CategoryManagerPage> {
 
   Future<void> _loadCategories() async {
     setState(() => _isLoading = true);
-    final data = await _categoryVM.fetchCategories();
+    final data = await _categoryVM.fetchCategories(includeHidden: true);
     setState(() {
       _categories = data;
       _isLoading = false;

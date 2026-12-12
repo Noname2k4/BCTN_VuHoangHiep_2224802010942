@@ -12,12 +12,12 @@ class CategoryTab extends StatefulWidget {
 
 class _CategoryTabState extends State<CategoryTab> {
   final CategoryViewModel _viewModel = CategoryViewModel();
-  late Future<List<CategoryModel>> _futureCategories;
+  late Stream<List<CategoryModel>> _categories;
 
   @override
   void initState() {
     super.initState();
-    _futureCategories = _viewModel.fetchCategories();
+    _categories = _viewModel.watchVisibleCategories();
   }
 
   @override
@@ -27,8 +27,8 @@ class _CategoryTabState extends State<CategoryTab> {
     return Container(
       color: theme.scaffoldBackgroundColor,
       padding: const EdgeInsets.all(12),
-      child: FutureBuilder<List<CategoryModel>>(
-        future: _futureCategories,
+      child: StreamBuilder<List<CategoryModel>>(
+        stream: _categories,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(

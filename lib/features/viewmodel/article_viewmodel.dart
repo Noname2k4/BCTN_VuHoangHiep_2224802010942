@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/article_model.dart';
+import 'category_viewmodel.dart';
 
 class ArticleViewModel {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -167,6 +168,7 @@ class ArticleViewModel {
       'image': image,
       'contentImage': contentImage,
       if (categoryId != null) 'categoryId': categoryId,
+      if (categoryId != null) 'originalCategoryId': FieldValue.delete(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
   }
@@ -178,8 +180,11 @@ class ArticleViewModel {
     required String image,
     required String contentImage,
     required String content,
-    required String categoryId,
+    String? categoryId,
   }) async {
+    final resolvedCategoryId = categoryId == null || categoryId.trim().isEmpty
+        ? await CategoryViewModel().ensureOtherCategory()
+        : categoryId;
     await _firestore.collection('articles').add({
       'title': title,
       'description': description,
@@ -188,7 +193,7 @@ class ArticleViewModel {
       'content': content,
       'isVisible': true,
       'comment': '',
-      'categoryId': categoryId,
+      'categoryId': resolvedCategoryId,
       'date': FieldValue.serverTimestamp(),
     });
   }

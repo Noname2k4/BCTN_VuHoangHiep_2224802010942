@@ -26,12 +26,6 @@ class _AddCategoryPageState extends State<AddCategoryPage> {
       return;
     }
 
-    if (desc.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Mô tả về danh mục không được để trống!")),
-      );
-      return;
-    }
     setState(() => _isSaving = true);
 
     try {

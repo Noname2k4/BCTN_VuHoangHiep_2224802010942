@@ -172,7 +172,7 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
                             const SizedBox(height: 6),
 
                             Text(
-                              article.description,
+                              article.previewText,
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(

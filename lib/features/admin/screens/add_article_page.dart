@@ -33,20 +33,12 @@ class _AddArticlePageState extends State<AddArticlePage> {
 
   Future<void> _loadCategories() async {
     final data = await _categoryVM.fetchCategories();
-    setState(() {
-      _categories = data;
-      if (data.isNotEmpty) {
-        _selectedCategoryId = data.first.id;
-      }
-    });
+    if (!mounted) return;
+    setState(() => _categories = data);
   }
 
   Future<void> _submit() async {
-    if (_titleCtrl.text.isEmpty ||
-        _descCtrl.text.isEmpty ||
-        _imageCtrl.text.isEmpty ||
-        _contentCtrl.text.isEmpty ||
-        _selectedCategoryId == null) {
+    if (_titleCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Vui lòng nhập đầy đủ thông tin")),
       );
@@ -61,7 +53,7 @@ class _AddArticlePageState extends State<AddArticlePage> {
       image: _imageCtrl.text,
       contentImage: _contentImageCtrl.text,
       content: _contentCtrl.text,
-      categoryId: _selectedCategoryId!,
+      categoryId: _selectedCategoryId,
     );
 
     setState(() => _loading = false);
@@ -95,9 +87,7 @@ class _AddArticlePageState extends State<AddArticlePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      appBar: AppBar(
-        title: const Text("Thêm bài viết mới"),
-      ),
+      appBar: AppBar(title: const Text("Thêm bài viết mới")),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -112,12 +102,11 @@ class _AddArticlePageState extends State<AddArticlePage> {
               padding: const EdgeInsets.only(bottom: 12),
               child: DropdownButtonFormField<String>(
                 initialValue: _selectedCategoryId,
+                hint: const Text('Chọn danh mục'),
                 items: _categories
                     .map(
-                      (c) => DropdownMenuItem(
-                        value: c.id,
-                        child: Text(c.title),
-                      ),
+                      (c) =>
+                          DropdownMenuItem(value: c.id, child: Text(c.title)),
                     )
                     .toList(),
                 onChanged: (value) {

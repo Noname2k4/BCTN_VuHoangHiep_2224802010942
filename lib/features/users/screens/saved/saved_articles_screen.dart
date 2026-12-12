@@ -244,7 +244,7 @@ class _SavedArticlesScreenState extends State<_SavedArticlesList> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  article.description,
+                                  article.previewText,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: textTheme.bodySmall?.copyWith(

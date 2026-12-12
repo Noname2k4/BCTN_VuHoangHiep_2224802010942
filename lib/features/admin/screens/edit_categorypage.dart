@@ -96,7 +96,9 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
         ),
       ),
 
-      body: Column(
+      body: ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.only(bottom: 24),
         children: [
           const SizedBox(height: 20),
 
@@ -128,7 +130,7 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
                         fontWeight: FontWeight.w600,
                         color: Colors.black87,
                       ),
-                    ),          
+                    ),
                     const SizedBox(height: 8),
 
                     TextField(
@@ -228,8 +230,6 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
               ),
             ),
           ),
-
-          const Spacer(),
         ],
       ),
     );

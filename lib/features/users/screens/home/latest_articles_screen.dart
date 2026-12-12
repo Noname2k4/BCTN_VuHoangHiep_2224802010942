@@ -183,7 +183,7 @@ class _LatestArticlesScreenState
                   const SizedBox(height: 4),
 
                   Text(
-                    article.description,
+                    article.previewText,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

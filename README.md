@@ -1,6 +1,39 @@
-# 📰 Newss_App
+# 📰 Newss — Ứng dụng đọc báo tiếng Anh tích hợp AI
 
-Newss là ứng dụng cập nhật tin tức được phát triển bằng Flutter, giúp người dùng dễ dàng theo dõi các bài viết mới nhất theo nhiều chủ đề khác nhau như công nghệ, thể thao, giáo dục, kinh tế và du lịch.
+Newss là ứng dụng đọc báo tiếng Anh được phát triển bằng Flutter, tích hợp AI tóm tắt nội dung và hỗ trợ dịch sang tiếng Việt. Ứng dụng giúp người dùng vừa cập nhật tin tức, vừa tiếp cận nội dung tiếng Anh dễ dàng hơn thông qua bản tóm tắt, dịch đoạn văn, tra cứu và lưu từ vựng, cùng chức năng nghe đọc bài báo.
+
+## 🎯 Mục đích của ứng dụng
+
+- Cung cấp không gian đọc báo tiếng Anh theo nhiều chủ đề.
+- Giúp độc giả Việt Nam nắm bắt ý chính của bài báo thông qua bản tóm tắt bằng AI.
+- Hỗ trợ đọc hiểu và tích lũy từ vựng tiếng Anh ngay trong quá trình đọc tin.
+- Quản lý bài đã lưu, lịch sử đọc và nội dung tin tức trên cùng một ứng dụng.
+
+## ✨ Các tính năng chính
+
+### Đọc báo và hỗ trợ tiếng Anh
+
+- Xem tin mới, duyệt bài viết theo danh mục và tìm kiếm bài báo.
+- Đọc nội dung tiếng Anh và xem các bài viết liên quan.
+- Tóm tắt bài báo bằng Gemini AI, trả về nội dung tiếng Việt để nhanh chóng nắm bắt ý chính.
+- Dịch nội dung theo đoạn và dịch phần văn bản được chọn sang tiếng Việt.
+- Lưu từ vựng kèm bản dịch để xem lại.
+- Nghe đọc bài báo tiếng Anh bằng Text-to-Speech, hỗ trợ tạm dừng, tiếp tục và điều chỉnh tốc độ.
+
+### Tài khoản và tương tác
+
+- Đăng ký, đăng nhập bằng email hoặc Google; khôi phục mật khẩu.
+- Lưu bài viết yêu thích, xem lịch sử đọc và chia sẻ bài báo.
+- Bình luận bài viết, xem thông báo và điều chỉnh cài đặt thông báo.
+- Quản lý hồ sơ, đổi mật khẩu và chuyển giao diện sáng/tối.
+
+### Quản trị
+
+- Theo dõi dashboard và biểu đồ thống kê.
+- Quản lý bài viết, danh mục và bình luận.
+- Quản lý hồ sơ người dùng theo quyền được cấp.
+
+---
 
 ## 🎬 Demo
 
@@ -99,187 +132,91 @@ Newss là ứng dụng cập nhật tin tức được phát triển bằng Flut
 
 ## 🧰 Công nghệ sử dụng
 
-### Frontend
-- Flutter: Framework phát triển ứng dụng đa nền tảng (Android, iOS)
-- Dart: Ngôn ngữ lập trình chính của dự án
-- Google Fonts: Tùy chỉnh font chữ
-- Intl: Định dạng ngày giờ
-- Share Plus: Chia sẻ bài viết qua các nền tảng khác
+| Thành phần | Công nghệ và vai trò |
+| --- | --- |
+| Ứng dụng | Flutter, Dart |
+| Quản lý trạng thái | Provider, các lớp ViewModel |
+| Xác thực | Firebase Authentication, Google Sign-In |
+| Dữ liệu | Cloud Firestore |
+| Tóm tắt AI | Gemini API qua HTTP |
+| Dịch thuật | Gói `translator` hỗ trợ dịch sang tiếng Việt |
+| Nghe đọc | `flutter_tts` |
+| Giao diện và tiện ích | Google Fonts, FL Chart, Cached Network Image, Intl, Share Plus |
+| Cấu hình | `flutter_dotenv` |
 
-### Backend & Database
-- Firebase Core: Kết nối và cấu hình các dịch vụ Firebase
-- Firebase Authentication: Xác thực người dùng (Email, Google)
-- Cloud Firestore: Cơ sở dữ liệu lưu trữ bài báo và thông tin người dùng
-- Google Sign-In: Đăng nhập nhanh bằng tài khoản Google
-- Flutter Dotenv: Quản lý biến môi trường và API Key
-
-### Kiến trúc & AI
-- Gemini API: Tóm tắt nội dung và gợi ý bài báo bằng AI
-- FL Chart: Hiển thị biểu đồ thống kê cho Admin
-
----
+AI hiện được dùng cho chức năng tóm tắt; chức năng dịch sử dụng gói `translator`.
 
 ## 📂 Cấu trúc dự án
 
-```bash
+```text
 lib/
-├── core/
-│   ├── theme/
-│   │   ├── app_theme.dart
-│   │   └── theme_viewmodel.dart
-│   └── color.dart
-│
+├── core/                   # Màu sắc, chủ đề sáng/tối
 ├── features/
-│   ├── admin/screens/
-│   │   ├── add_article_page.dart
-│   │   ├── add_category_page.dart
-│   │   ├── admin_dashboard_screen.dart
-│   │   ├── article_manager_page.dart
-│   │   ├── category_manager_page.dart
-│   │   ├── dashboard_page.dart
-│   │   ├── edit_article_page.dart
-│   │   ├── edit_categorypage.dart
-│   │   ├── edit_user_screen.dart
-│   │   ├── profile_screen.dart
-│   │   ├── statistics_page.dart
-│   │   └── user_manager_page.dart
-│   │
-│   ├── authentication/
-│   │   ├── forgot_password_screen.dart
-│   │   ├── login_screen.dart
-│   │   └── register_screen.dart
-│   │
-│   ├── models/
-│   │   ├── article_model.dart
-│   │   ├── category_model.dart
-│   │   ├── comment_model.dart
-│   │   ├── podcast_model.dart
-│   │   ├── reading_history_model.dart
-│   │   └── user_model.dart
-│   │
-│   ├── viewmodel/
-│   │   ├── ai_viewmodel.dart
-│   │   ├── article_viewmodel.dart
-│   │   ├── authen_viewmodel.dart
-│   │   ├── category_viewmodel.dart
-│   │   ├── comment_viewmodel.dart
-│   │   ├── favorite_viewmodel.dart
-│   │   ├── notification_viewmodel.dart
-│   │   ├── podcastViewModel.dart
-│   │   ├── reading_history_viewmodel.dart
-│   │   ├── speech_viewmodel.dart
-│   │   └── user_manager_viewmodel.dart
-│   │
-│   └── users/screens/
-│       ├── article/
-│       │   ├── article_detail_bottom_menu.dart
-│       │   ├── article_detail.dart
-│       │   ├── ramdom_article.dart
-│       │   └── related_articles_widget.dart
-│       │   
-│       ├── category/
-│       │   ├── articles_by_category_screen.dart
-│       │   └── related_articles_widget
-│       │   
-│       ├── comment/
-│       │   └── article_comments_widget.dart
-│       │   
-│       ├── history_reading/
-│       │   └── reading_history_screen.dart
-│       │   
-│       ├── home/
-│       │   ├── banner_article_.dart
-│       │   ├── highlightBanner.dart
-│       │   ├── home_screen.dart
-│       │   └── latest_articles_screen.dart
-│       │   
-│       ├── intro/
-│       │   └── splash_screen.dart
-│       │   
-│       ├── notification/
-│       │   └── notification_screen.dart
-│       │   
-│       ├── profile/
-│       │   ├── change_password_screen.dart
-│       │   ├── edit_profile_screen.dart
-│       │   ├── notification_settings_screen.dart
-│       │   └── profile_tab.dart
-│       │   
-│       ├── saved/
-│       │   └── saved_articles_screen.dart
-│       │   
-│       ├── search/
-│       │   └── search_tab.dart
-│       │   
-│       └── setting/
-│           └── setting_screen.dart   
-│
-├── firebase_options.dart
-└── main.dart
+│   ├── authentication/     # Đăng nhập, đăng ký, quên mật khẩu
+│   ├── admin/screens/      # Giao diện quản trị
+│   ├── models/             # Mô hình dữ liệu
+│   ├── viewmodel/          # Xử lý dữ liệu, AI, dịch và nghe đọc
+│   ├── users/screens/      # Đọc báo, từ vựng, tìm kiếm, hồ sơ...
+│   └── widgets/            # Thành phần giao diện dùng chung
+├── firebase_options.dart   # Cấu hình Firebase theo nền tảng
+└── main.dart               # Khởi tạo ứng dụng
+screenshots/                # Hình ảnh giao diện và logo
+functions/                  # Tệp npm cũ; hiện không dùng Cloud Functions
+firestore.users.rules.example # Quy tắc mẫu cho collection users
 ```
-
----
 
 ## 🚀 Hướng dẫn chạy dự án
 
-### Clone project
-```bash
-git clone https://github.com/Noname2k4/UDDNT_Nhom8
-cd news
+### 1. Chuẩn bị
+
+- Cài Flutter và Dart tương thích với yêu cầu Dart `^3.9.2` trong `pubspec.yaml`.
+- Chuẩn bị thiết bị thật hoặc trình giả lập để chạy ứng dụng.
+- Chuẩn bị dự án Firebase và khóa Gemini API.
+
+### 2. Cấu hình môi trường
+
+Tại thư mục gốc dự án, tạo file `.env`:
+
+```dotenv
+GEMINI_API_KEY=your_api_key_here
 ```
 
-### Tạo file .env
-```bash
-GEMINI_API_KEY=your_api_key
-```
+Ứng dụng nạp file này khi khởi động; file đã được khai báo trong danh sách assets của `pubspec.yaml`.
 
-### Thiết lập Firebase
-- Tạo project Firebase
-- Thêm Android/ios App
-- Tải file google-services.json và GoogleService-Info.plist
-- Đặt vào:
-```bash
-# android
-android/app/
+### 3. Cấu hình Firebase
 
-# ios
-ios/Runner/
-```
+- Đăng ký ứng dụng với dự án Firebase của bạn và cập nhật `lib/firebase_options.dart` cho đúng dự án.
+- Cấu hình Android bằng `android/app/google-services.json`; với iOS, cấu hình `ios/Runner/GoogleService-Info.plist` tương ứng.
+- Bật phương thức đăng nhập Email/Password và Google trong Firebase Authentication; cấu hình đăng nhập Google cho nền tảng sử dụng.
+- Tạo Cloud Firestore, cấu hình quyền truy cập theo vai trò và chuẩn bị dữ liệu danh mục, bài báo tiếng Anh để hiển thị trong ứng dụng.
+- Tham khảo `firestore.users.rules.example` cho phần quản lý người dùng và kết hợp với quy tắc của các collection khác.
 
-### Chạy ứng dụng
+Luồng quản lý người dùng hiện chỉ xóa hồ sơ Firestore, tài khoản Firebase Authentication vẫn còn. Xem thêm tại [functions/README.md](functions/README.md).
+
+### 4. Cài thư viện và chạy
+
+Mở terminal tại thư mục gốc dự án:
 
 ```bash
 flutter pub get
 flutter run
 ```
 
----
+## 🔐 Lưu ý cấu hình API
 
-## 🔐 Hướng dẫn thiết lập API (Bảo mật khóa)
+Không đưa khóa API thật vào tài liệu hoặc commit lên kho mã nguồn. File `.env` được đóng gói cùng ứng dụng nên không phải nơi bảo vệ bí mật khi phát hành. Khi triển khai thực tế, nên chuyển yêu cầu Gemini qua backend có xác thực và giới hạn sử dụng.
 
-### 1. Tạo file .env
-```bash
-.env
-```
+## ⚠️ Hạn chế hiện tại
 
-### 2. Thêm API Key
-```bash
-GEMINI_API_KEY=your_api_key_here
-```
-
----
-
-## ⚠️ Hạn chế
-
-- Chưa hỗ trợ offline hoàn toàn
-- AI tóm tắt phụ thuộc API bên thứ ba
-- Chưa tối ưu cho tablet
-- Chưa hỗ trợ đa ngôn ngữ
+- Chưa hỗ trợ đọc báo offline hoàn toàn; dữ liệu, tóm tắt AI và dịch thuật phụ thuộc kết nối mạng và dịch vụ bên ngoài.
+- Bản tóm tắt và bản dịch có thể có sai sót; người đọc cần đối chiếu với nội dung gốc khi cần độ chính xác cao.
+- Chất lượng nghe đọc phụ thuộc bộ máy Text-to-Speech và giọng đọc trên thiết bị.
+- Các chức năng hỗ trợ ngôn ngữ hiện tập trung vào đọc báo tiếng Anh và hỗ trợ tiếng Việt.
 
 ## 📌 Hướng phát triển
 
-- Hỗ trợ chế độ offline
-- Tối ưu UI/UX
-- Hỗ trợ đa ngôn ngữ
-- Thêm chatbot AI
-
+- Hỗ trợ lưu nội dung để đọc offline.
+- Bổ sung ôn tập từ vựng và theo dõi tiến độ học qua bài báo.
+- Cá nhân hóa gợi ý bài đọc theo sở thích và trình độ tiếng Anh.
+- Mở rộng ngôn ngữ dịch và cải thiện trải nghiệm đọc, nghe.
+- Hoàn thiện backend để quản lý khóa API và hạn mức sử dụng AI khi phát hành.

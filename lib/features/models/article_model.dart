@@ -10,8 +10,19 @@ class ArticleModel {
   final String comment;
   final String categoryId;
   final DateTime date;
-  final bool isVisible; 
-  
+  final bool isVisible;
+
+  /// Reader-facing preview; keep the stored description unchanged for editing.
+  String get previewText {
+    if (description.trim().isNotEmpty) return description.trim();
+    final text = content
+        .replaceAll(RegExp(r'!\[[^\]]*\]\([^)]*\)'), '')
+        .replaceAll(RegExp(r'^\s*https?://\S+\s*$', multiLine: true), '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    return text;
+  }
+
   ArticleModel({
     required this.id,
     required this.title,
@@ -22,7 +33,7 @@ class ArticleModel {
     required this.comment,
     required this.categoryId,
     required this.date,
-    required this.isVisible, 
+    required this.isVisible,
   });
 
   factory ArticleModel.fromFirestore(DocumentSnapshot doc) {
@@ -37,7 +48,7 @@ class ArticleModel {
       comment: data['comment'] ?? '',
       categoryId: data['categoryId'] ?? '',
       date: (data['date'] as Timestamp).toDate(),
-      isVisible: data['isVisible'] ?? true, 
+      isVisible: data['isVisible'] ?? true,
     );
   }
 }

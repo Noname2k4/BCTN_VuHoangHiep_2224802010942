@@ -99,7 +99,7 @@ class RandomArticlesWidget extends StatelessWidget {
                               const SizedBox(height: 4),
 
                               Text(
-                                article.description,
+                                article.previewText,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: colors.onSurfaceVariant,
                                 ),

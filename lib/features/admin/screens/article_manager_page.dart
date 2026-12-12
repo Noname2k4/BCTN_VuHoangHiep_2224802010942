@@ -1,3 +1,5 @@
+import '../../viewmodel/category_viewmodel.dart';
+import '../../models/category_model.dart';
 import 'package:flutter/material.dart';
 import '../../viewmodel/article_viewmodel.dart';
 import '../../models/article_model.dart';
@@ -16,6 +18,8 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
   List<ArticleModel> _articles = [];
   List<ArticleModel> _filteredArticles = [];
   bool _isLoading = true;
+  List<CategoryModel> _categories = [];
+  String? _selectedCategoryId;
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -27,23 +31,40 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
   Future<void> _loadArticles() async {
     setState(() => _isLoading = true);
     final fetched = await _articleVM.fetchArticles(includeHidden: true);
+    final categories = await CategoryViewModel().fetchCategories(
+      includeHidden: true,
+    );
+    fetched.sort((a, b) => b.date.compareTo(a.date));
+    if (!mounted) return;
     setState(() {
+      _categories = categories;
+      if (!categories.any((c) => c.id == _selectedCategoryId)) {
+        _selectedCategoryId = null;
+      }
       _articles = fetched;
-      _filteredArticles = fetched;
+      _applyFilters();
       _isLoading = false;
     });
   }
 
-  void _searchArticles(String keyword) {
-    if (keyword.isEmpty) {
-      setState(() => _filteredArticles = _articles);
-    } else {
-      setState(() {
-        _filteredArticles = _articles
-            .where((a) => a.title.toLowerCase().contains(keyword.toLowerCase()))
-            .toList();
-      });
-    }
+  void _applyFilters() {
+    final keyword = _searchController.text.trim().toLowerCase();
+    _filteredArticles = _articles
+        .where(
+          (article) =>
+              (_selectedCategoryId == null ||
+                  article.categoryId == _selectedCategoryId) &&
+              article.title.toLowerCase().contains(keyword),
+        )
+        .toList();
+  }
+
+  void _searchArticles(String keyword) => setState(_applyFilters);
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   void _deleteArticle(String articleId) async {
@@ -202,6 +223,35 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
             ),
           ),
 
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: [
+                ChoiceChip(
+                  label: const Text('Tất cả'),
+                  selected: _selectedCategoryId == null,
+                  onSelected: (_) => setState(() {
+                    _selectedCategoryId = null;
+                    _applyFilters();
+                  }),
+                ),
+                ..._categories.map(
+                  (category) => Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: ChoiceChip(
+                      label: Text(category.title),
+                      selected: _selectedCategoryId == category.id,
+                      onSelected: (_) => setState(() {
+                        _selectedCategoryId = category.id;
+                        _applyFilters();
+                      }),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           Expanded(
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
