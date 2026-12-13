@@ -8,7 +8,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'core/theme/theme_viewmodel.dart';
 import "core/theme/app_theme.dart";
 import 'package:google_fonts/google_fonts.dart';
-import 'package:newss/features/users/screens/intro/splash_screen.dart';
+import 'package:newss/features/users/view/intro/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

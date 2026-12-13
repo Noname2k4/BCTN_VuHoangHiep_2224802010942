@@ -156,7 +156,7 @@ lib/
 │   ├── admin/screens/      # Giao diện quản trị
 │   ├── models/             # Mô hình dữ liệu
 │   ├── viewmodel/          # Xử lý dữ liệu, AI, dịch và nghe đọc
-│   ├── users/screens/      # Đọc báo, từ vựng, tìm kiếm, hồ sơ...
+│   ├── users/view/      # Đọc báo, từ vựng, tìm kiếm, hồ sơ...
 │   └── widgets/            # Thành phần giao diện dùng chung
 ├── firebase_options.dart   # Cấu hình Firebase theo nền tảng
 └── main.dart               # Khởi tạo ứng dụng

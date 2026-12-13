@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'register_screen.dart';
 import 'forgot_password_screen.dart';
-import '../users/screens/home/home_screen.dart';
+import '../users/view/home/home_screen.dart';
 import '../admin/screens/admin_dashboard_screen.dart';
 import 'package:provider/provider.dart';
 import '../viewmodel/authen_viewmodel.dart';
