@@ -10,7 +10,6 @@ import '../comment/article_comments_widget.dart';
 import 'related_articles_widget.dart';
 import 'ramdom_article.dart';
 import 'article_detail_bottom_menu.dart';
-import '../../../viewmodel/speech_viewmodel.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ArticleDetail extends StatefulWidget {
@@ -24,18 +23,11 @@ class ArticleDetail extends StatefulWidget {
 class _ArticleDetailState extends State<ArticleDetail> {
   final FavoriteViewModel _favoriteVM = FavoriteViewModel();
   final AiViewModel _aiVM = AiViewModel();
-  final SpeechViewModel _speechVM = SpeechViewModel();
 
   String? _summary;
   String _summaryLanguage = 'vi';
   bool _isSummarizing = false;
 
-  @override
-  void dispose() {
-    _speechVM.stopReading();
-    _speechVM.dispose();
-    super.dispose();
-  }
 
   Future<void> _shareArticle() async {
     final article = widget.article;
@@ -178,7 +170,6 @@ class _ArticleDetailState extends State<ArticleDetail> {
       }
       if (!snapshot.data!.exists ||
           snapshot.data!.data()?['isVisible'] == false) {
-        _speechVM.stopReading();
         return Scaffold(
           appBar: AppBar(),
           body: const Center(child: Text('B?i vi?t kh?ng c?n ???c hi?n th?.')),

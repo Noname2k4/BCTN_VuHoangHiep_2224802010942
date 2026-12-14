@@ -39,11 +39,11 @@ class _EditUserPageState extends State<EditUserPage> {
       await AuthenViewModel().updateUserByAdmin(
         uid: widget.user.uid,
         fullName: _nameCtrl.text.trim(),
-        email: _emailCtrl.text.trim(),
         role: _role,
       );
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Cập nhật thất bại')),
       );
@@ -58,6 +58,7 @@ class _EditUserPageState extends State<EditUserPage> {
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: ctrl,
+        readOnly: ctrl == _emailCtrl,
         keyboardType: keyboardType,
         decoration: InputDecoration(
           labelText: label,

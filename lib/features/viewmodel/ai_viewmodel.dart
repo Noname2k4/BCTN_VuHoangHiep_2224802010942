@@ -32,7 +32,7 @@ class AiViewModel {
       throw Exception('Bài viết không có nội dung để tóm tắt.');
     final url = Uri.https(
       'generativelanguage.googleapis.com',
-      '/v1beta/models/gemini-2.5-flash:generateContent',
+      '/v1beta/models/gemini-3.5-flash:generateContent',
     );
     final body = {
       'systemInstruction': {

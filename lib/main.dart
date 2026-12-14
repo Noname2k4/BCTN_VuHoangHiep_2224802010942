@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'features/viewmodel/authen_viewmodel.dart';
+import 'features/viewmodel/push_service.dart';
 import 'features/viewmodel/user_manager_viewmodel.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'core/theme/theme_viewmodel.dart';
@@ -37,6 +38,7 @@ class MyApp extends StatelessWidget {
     final themeVM = Provider.of<ThemeViewModel>(context);
 
     return MaterialApp(
+      scaffoldMessengerKey: PushService.instance.messengerKey,
       title: 'Newss',
       debugShowCheckedModeBanner: false,
 

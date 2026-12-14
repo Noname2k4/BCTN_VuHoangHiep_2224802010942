@@ -1,4 +1,4 @@
-# 📰 Newss — Ứng dụng đọc báo tiếng Anh tích hợp AI
+﻿# 📰 Newss — Ứng dụng đọc báo tiếng Anh tích hợp AI
 
 Newss là ứng dụng đọc báo tiếng Anh được phát triển bằng Flutter, tích hợp AI tóm tắt nội dung và hỗ trợ dịch sang tiếng Việt. Ứng dụng giúp người dùng vừa cập nhật tin tức, vừa tiếp cận nội dung tiếng Anh dễ dàng hơn thông qua bản tóm tắt, dịch đoạn văn, tra cứu và lưu từ vựng, cùng chức năng nghe đọc bài báo.
 
@@ -18,7 +18,6 @@ Newss là ứng dụng đọc báo tiếng Anh được phát triển bằng Flu
 - Tóm tắt bài báo bằng Gemini AI, trả về nội dung tiếng Việt để nhanh chóng nắm bắt ý chính.
 - Dịch nội dung theo đoạn và dịch phần văn bản được chọn sang tiếng Việt.
 - Lưu từ vựng kèm bản dịch để xem lại.
-- Nghe đọc bài báo tiếng Anh bằng Text-to-Speech, hỗ trợ tạm dừng, tiếp tục và điều chỉnh tốc độ.
 
 ### Tài khoản và tương tác
 
@@ -140,7 +139,6 @@ Newss là ứng dụng đọc báo tiếng Anh được phát triển bằng Flu
 | Dữ liệu | Cloud Firestore |
 | Tóm tắt AI | Gemini API qua HTTP |
 | Dịch thuật | Gói `translator` hỗ trợ dịch sang tiếng Việt |
-| Nghe đọc | `flutter_tts` |
 | Giao diện và tiện ích | Google Fonts, FL Chart, Cached Network Image, Intl, Share Plus |
 | Cấu hình | `flutter_dotenv` |
 
@@ -210,7 +208,6 @@ Không đưa khóa API thật vào tài liệu hoặc commit lên kho mã nguồ
 
 - Chưa hỗ trợ đọc báo offline hoàn toàn; dữ liệu, tóm tắt AI và dịch thuật phụ thuộc kết nối mạng và dịch vụ bên ngoài.
 - Bản tóm tắt và bản dịch có thể có sai sót; người đọc cần đối chiếu với nội dung gốc khi cần độ chính xác cao.
-- Chất lượng nghe đọc phụ thuộc bộ máy Text-to-Speech và giọng đọc trên thiết bị.
 - Các chức năng hỗ trợ ngôn ngữ hiện tập trung vào đọc báo tiếng Anh và hỗ trợ tiếng Việt.
 
 ## 📌 Hướng phát triển

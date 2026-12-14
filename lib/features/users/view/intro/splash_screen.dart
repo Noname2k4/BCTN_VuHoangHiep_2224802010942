@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../viewmodel/authen_viewmodel.dart';
+import '../../../viewmodel/push_service.dart';
 import '../../../admin/screens/admin_dashboard_screen.dart';
 import '../home/home_screen.dart';
 
@@ -22,6 +23,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _restoreSession() async {
     final auth = context.read<AuthenViewModel>();
+    try {
+      await PushService.instance.initialize();
+    } catch (e) {
+      debugPrint('Notification initialization failed: $e');
+    }
     try {
       await auth.fetchCurrentUser().timeout(const Duration(seconds: 20));
       if (!mounted) return;

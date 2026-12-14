@@ -243,12 +243,10 @@ class AuthenViewModel extends ChangeNotifier {
   Future<void> updateUserByAdmin({
     required String uid,
     required String fullName,
-    required String email,
     required String role,
   }) async {
     await _firestore.collection('users').doc(uid).update({
       'fullName': fullName,
-      'email': email,
       'role': role,
       'updatedAt': FieldValue.serverTimestamp(),
     });
