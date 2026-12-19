@@ -179,7 +179,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       validator: validator,
       style: textTheme.bodyLarge?.copyWith(color: colors.onSurface),
       decoration: InputDecoration(
-        prefixIcon: Icon(icon, color: const Color(0xFF015E53)),
+        prefixIcon: Icon(icon, color: colors.primary),
         labelText: label,
         labelStyle: textTheme.bodyMedium?.copyWith(
           color: colors.onSurfaceVariant,
@@ -189,15 +189,15 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         errorStyle: TextStyle(color: colors.error),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: colors.outline),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: colors.outline),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF015E53), width: 1),
+          borderSide: BorderSide(color: colors.primary, width: 2),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,

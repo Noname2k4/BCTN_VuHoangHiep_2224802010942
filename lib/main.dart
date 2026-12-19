@@ -1,3 +1,4 @@
+import 'core/network/connection_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -38,23 +39,21 @@ class MyApp extends StatelessWidget {
     final themeVM = Provider.of<ThemeViewModel>(context);
 
     return MaterialApp(
+      navigatorKey: PushService.instance.navigatorKey,
       scaffoldMessengerKey: PushService.instance.messengerKey,
       title: 'Newss',
       debugShowCheckedModeBanner: false,
 
       theme: AppTheme.lightTheme.copyWith(
-        scaffoldBackgroundColor: Colors.white,
-        colorScheme: AppTheme.lightTheme.colorScheme.copyWith(
-          surface: Colors.white,
-        ),
-        textTheme: GoogleFonts.poppinsTextTheme(),
+        textTheme: GoogleFonts.poppinsTextTheme(AppTheme.lightTheme.textTheme),
       ),
 
       darkTheme: AppTheme.darkTheme.copyWith(
-        textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
+        textTheme: GoogleFonts.poppinsTextTheme(AppTheme.darkTheme.textTheme),
       ),
       themeMode: themeVM.isDarkMode ? ThemeMode.dark : ThemeMode.light,
 
+      builder: (context, child) => ConnectionGate(child: child!),
       home: const SplashScreen(),
     );
   }

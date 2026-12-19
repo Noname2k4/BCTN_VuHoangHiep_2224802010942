@@ -1,3 +1,7 @@
+import 'translatable_text.dart';
+import 'dart:async';
+import '../../../viewmodel/reading_history_viewmodel.dart';
+import 'package:newss/features/widgets/article_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'article_share_text.dart';
 import 'article_content.dart';
@@ -24,10 +28,29 @@ class _ArticleDetailState extends State<ArticleDetail> {
   final FavoriteViewModel _favoriteVM = FavoriteViewModel();
   final AiViewModel _aiVM = AiViewModel();
 
+  bool _readRecorded = false;
+
+  void _recordRead() {
+    if (_readRecorded) return;
+    _readRecorded = true;
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid != null) {
+      final article = widget.article;
+      unawaited(
+        ReadingHistoryViewModel().addOrUpdateHistory(
+          userId: uid,
+          articleId: article.id,
+          title: article.title,
+          description: article.description,
+          image: article.image,
+        ),
+      );
+    }
+  }
+
   String? _summary;
   String _summaryLanguage = 'vi';
   bool _isSummarizing = false;
-
 
   Future<void> _shareArticle() async {
     final article = widget.article;
@@ -162,7 +185,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
       if (snapshot.hasError) {
         return Scaffold(
           appBar: AppBar(),
-          body: const Center(child: Text('Kh?ng th? t?i b?i vi?t.')),
+          body: const Center(child: Text('Không thể tải bài viết.')),
         );
       }
       if (!snapshot.hasData) {
@@ -172,9 +195,12 @@ class _ArticleDetailState extends State<ArticleDetail> {
           snapshot.data!.data()?['isVisible'] == false) {
         return Scaffold(
           appBar: AppBar(),
-          body: const Center(child: Text('B?i vi?t kh?ng c?n ???c hi?n th?.')),
+          body: const Center(child: Text('Bài viết không còn được hiển thị.')),
         );
       }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _recordRead();
+      });
       return _buildArticle(context);
     },
   );
@@ -210,7 +236,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
                 if (article.contentImage.isNotEmpty)
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
+                    child: ArticleImage(
                       article.contentImage,
                       width: double.infinity,
                       fit: BoxFit.cover,
@@ -218,12 +244,13 @@ class _ArticleDetailState extends State<ArticleDetail> {
                   ),
                 const SizedBox(height: 20),
 
-                Text(
+                TranslatableText(
                   article.title,
-                  style: const TextStyle(
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF015E53),
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -246,7 +273,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
                           : Colors.grey[800],
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFF015E53),
+                        color: Theme.of(context).colorScheme.primary,
                         width: 1,
                       ),
                     ),
@@ -260,7 +287,7 @@ class _ArticleDetailState extends State<ArticleDetail> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
-                            color: Color(0xFF015E53),
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -304,8 +331,8 @@ class _ArticleDetailState extends State<ArticleDetail> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation(Color(0xFF015E53)),
+                    CircularProgressIndicator(
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                     const SizedBox(height: 16),
                     Text(

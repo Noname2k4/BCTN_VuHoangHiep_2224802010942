@@ -82,9 +82,9 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         elevation: 0,
         centerTitle: true,
         title: const Text(
@@ -105,7 +105,7 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Card(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               elevation: 2,
               shadowColor: Colors.black12,
               shape: RoundedRectangleBorder(
@@ -120,15 +120,18 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
                   children: [
                     Text(
                       "Tên hiện tại",
-                      style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 13,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       widget.category.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -140,7 +143,9 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
                       decoration: InputDecoration(
                         hintText: "Nhập tên danh mục...",
                         filled: true,
-                        fillColor: Colors.grey.shade100,
+                        fillColor: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerLow,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 16,
@@ -158,12 +163,12 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
                     ),
                     const SizedBox(height: 20),
 
-                    const Text(
+                    Text(
                       "Mô tả",
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
-                        color: Colors.black87,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -175,7 +180,9 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
                       decoration: InputDecoration(
                         hintText: "Nhập mô tả...",
                         filled: true,
-                        fillColor: Colors.grey.shade100,
+                        fillColor: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerLow,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 16,
@@ -200,7 +207,9 @@ class _EditCategoryPageState extends State<EditCategoryPage> {
                       child: ElevatedButton(
                         onPressed: _isSaving ? null : _save,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.black,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),

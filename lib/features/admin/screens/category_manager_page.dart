@@ -1,3 +1,4 @@
+import '../../../core/theme/app_surfaces.dart';
 import 'package:flutter/material.dart';
 import '../../viewmodel/category_viewmodel.dart';
 import '../../models/category_model.dart';
@@ -62,7 +63,7 @@ class _CategoryManagerPageState extends State<CategoryManagerPage> {
   void _showVisibilityBottomSheet(CategoryModel c) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -116,7 +117,7 @@ class _CategoryManagerPageState extends State<CategoryManagerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           Padding(
@@ -148,10 +149,7 @@ class _CategoryManagerPageState extends State<CategoryManagerPage> {
                   ),
                   child: const Text(
                     "+ Thêm danh mục mới",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                   ),
                 ),
               ],
@@ -162,163 +160,165 @@ class _CategoryManagerPageState extends State<CategoryManagerPage> {
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : _categories.isEmpty
-                    ? const Center(child: Text("Không có danh mục nào"))
-                    : RefreshIndicator(
-                        onRefresh: _loadCategories,
-                        child: ListView.builder(
-                          itemCount: _categories.length,
-                          itemBuilder: (_, index) {
-                            final c = _categories[index];
+                ? const Center(child: Text("Không có danh mục nào"))
+                : RefreshIndicator(
+                    onRefresh: _loadCategories,
+                    child: ListView.builder(
+                      itemCount: _categories.length,
+                      itemBuilder: (_, index) {
+                        final c = _categories[index];
 
-                            return Card(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 6),
-                              color: Colors.white,
-                              elevation: 1,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                        return Container(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 10,
+                          ),
+                          decoration: AppSurfaces.panel(context),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  c.title,
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurface,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+
+                                if (c.description.isNotEmpty)
+                                  Text(
+                                    c.description,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSurface,
+                                    ),
+                                  ),
+
+                                const SizedBox(height: 4),
+
+                                Text(
+                                  "ID: ${c.id}",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Row(
                                   children: [
                                     Text(
-                                      c.title,
-                                      style: const TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black87,
+                                      "Trạng thái:",
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onSurfaceVariant,
                                       ),
                                     ),
-                                    const SizedBox(height: 4),
+                                    const SizedBox(width: 8),
 
-                                    if (c.description.isNotEmpty)
-                                      Text(
-                                        c.description,
-                                        style: const TextStyle(
-                                          fontSize: 13,
-                                          color: Colors.black87,
+                                    InkWell(
+                                      borderRadius: BorderRadius.circular(8),
+                                      onTap: () =>
+                                          _showVisibilityBottomSheet(c),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 6,
                                         ),
-                                      ),
-
-                                    const SizedBox(height: 4),
-
-                                    Text(
-                                      "ID: ${c.id}",
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.black54,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Row(
-                                      children: [
-                                        const Text(
-                                          "Trạng thái:",
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            color: Colors.black54,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.surfaceContainerLow,
+                                          borderRadius: BorderRadius.circular(
+                                            8,
                                           ),
                                         ),
-                                        const SizedBox(width: 8),
-
-                                        InkWell(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          onTap: () =>
-                                              _showVisibilityBottomSheet(c),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 12, vertical: 6),
-                                            decoration: BoxDecoration(
-                                              color: Colors.grey.shade100,
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                            ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Text(
-                                                  c.isVisible
-                                                      ? "Hiển thị"
-                                                      : "Ẩn",
-                                                  style: const TextStyle(
-                                                      fontSize: 13),
-                                                ),
-                                                const SizedBox(width: 4),
-                                                const Icon(
-                                                  Icons.arrow_drop_down,
-                                                  size: 18,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-
-                                    const SizedBox(height: 12),
-
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.end,
-                                      children: [
-                                        TextButton(
-                                          onPressed: () async {
-                                            final result =
-                                                await Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (_) =>
-                                                    EditCategoryPage(
-                                                  category: c,
-                                                  categoryVM: _categoryVM,
-                                                ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              c.isVisible ? "Hiển thị" : "Ẩn",
+                                              style: const TextStyle(
+                                                fontSize: 13,
                                               ),
-                                            );
-                                            if (result == true) {
-                                              _loadCategories();
-                                            }
-                                          },
-                                          style: TextButton.styleFrom(
-                                            backgroundColor:
-                                                Colors.blue.shade50,
-                                          ),
-                                          child: const Text(
-                                            "Sửa",
-                                            style: TextStyle(
-                                              color: Colors.blue,
-                                              fontWeight: FontWeight.bold,
                                             ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        TextButton(
-                                          onPressed: () =>
-                                              _deleteCategory(c.id),
-                                          style: TextButton.styleFrom(
-                                            backgroundColor:
-                                                Colors.red.shade50,
-                                          ),
-                                          child: const Text(
-                                            "Xóa",
-                                            style: TextStyle(
-                                              color: Colors.red,
-                                              fontWeight: FontWeight.bold,
+                                            const SizedBox(width: 4),
+                                            const Icon(
+                                              Icons.arrow_drop_down,
+                                              size: 18,
                                             ),
-                                          ),
+                                          ],
                                         ),
-                                      ],
+                                      ),
                                     ),
                                   ],
                                 ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
+
+                                const SizedBox(height: 12),
+
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    TextButton(
+                                      onPressed: () async {
+                                        final result = await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => EditCategoryPage(
+                                              category: c,
+                                              categoryVM: _categoryVM,
+                                            ),
+                                          ),
+                                        );
+                                        if (result == true) {
+                                          _loadCategories();
+                                        }
+                                      },
+                                      style: TextButton.styleFrom(
+                                        backgroundColor: Colors.blue.shade50,
+                                      ),
+                                      child: const Text(
+                                        "Sửa",
+                                        style: TextStyle(
+                                          color: Colors.blue,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    TextButton(
+                                      onPressed: () => _deleteCategory(c.id),
+                                      style: TextButton.styleFrom(
+                                        backgroundColor: Colors.red.shade50,
+                                      ),
+                                      child: const Text(
+                                        "Xóa",
+                                        style: TextStyle(
+                                          color: Colors.red,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
           ),
         ],
       ),

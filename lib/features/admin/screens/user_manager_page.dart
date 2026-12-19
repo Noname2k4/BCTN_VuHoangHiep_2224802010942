@@ -94,7 +94,7 @@ class _UserManagerPageState extends State<UserManagerPage> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -179,7 +179,7 @@ class _UserManagerPageState extends State<UserManagerPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       child: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _users.isEmpty
@@ -193,8 +193,8 @@ class _UserManagerPageState extends State<UserManagerPage> {
                   final isAdmin = _isAdmin(user);
 
                   return Card(
-                    color: Colors.white,
-                    surfaceTintColor: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
+                    surfaceTintColor: Theme.of(context).colorScheme.surface,
                     margin: const EdgeInsets.symmetric(
                       horizontal: 12,
                       vertical: 6,

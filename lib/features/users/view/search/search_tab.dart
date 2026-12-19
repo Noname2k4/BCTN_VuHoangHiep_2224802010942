@@ -1,8 +1,8 @@
+import 'dart:async';
+import 'package:newss/features/widgets/article_image.dart';
 import 'package:flutter/material.dart';
 import '../../../viewmodel/article_viewmodel.dart';
 import '../../../models/article_model.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import '../../../viewmodel/reading_history_viewmodel.dart';
 import '../article/article_detail.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -16,34 +16,58 @@ class _SearchScreenState extends State<SearchScreen> {
   final ArticleViewModel _articleVM = ArticleViewModel();
   final TextEditingController _searchController = TextEditingController();
 
-  String? userId;
+  StreamSubscription<List<ArticleModel>>? _articlesSubscription;
+  List<ArticleModel> _articles = [];
   List<ArticleModel> _results = [];
-  bool _isLoading = false;
+  bool _isLoading = true;
+  bool _hasError = false;
 
   final List<String> _suggestions = [];
 
   @override
   void initState() {
     super.initState();
-    userId = FirebaseAuth.instance.currentUser?.uid;
+    _searchController.addListener(_searchArticles);
+    _articlesSubscription = _articleVM.watchVisibleArticles().listen(
+      (articles) {
+        if (!mounted) return;
+        setState(() {
+          _articles = articles..sort((a, b) => b.date.compareTo(a.date));
+          _isLoading = false;
+          _hasError = false;
+          _filterArticles();
+        });
+      },
+      onError: (Object error) {
+        if (!mounted) return;
+        setState(() {
+          _isLoading = false;
+          _hasError = true;
+        });
+      },
+    );
   }
 
-  Future<void> _searchArticles() async {
-    final keyword = _searchController.text.trim();
-    if (keyword.isEmpty) return;
-
-    setState(() => _isLoading = true);
-    final results = await _articleVM.searchArticlesByTitle(keyword);
-
-    setState(() {
-      _results = results;
-      _isLoading = false;
-    });
+  @override
+  void dispose() {
+    _articlesSubscription?.cancel();
+    _searchController.dispose();
+    super.dispose();
   }
+
+  void _filterArticles() {
+    final keyword = _searchController.text.trim().toLowerCase();
+    _results = keyword.isEmpty
+        ? []
+        : _articles
+              .where((article) => article.title.toLowerCase().contains(keyword))
+              .toList();
+  }
+
+  void _searchArticles() => setState(_filterArticles);
 
   void _onSuggestionTap(String keyword) {
     _searchController.text = keyword;
-    _searchArticles();
   }
 
   @override
@@ -85,44 +109,42 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
                 suffixIcon: _searchController.text.isEmpty
                     ? IconButton(
-                        icon: const Icon(
-                          Icons.search,
-                          color: Color(0xFF015E53),
-                        ),
+                        icon: Icon(Icons.search, color: cs.primary),
                         onPressed: _searchArticles,
                       )
                     : IconButton(
                         icon: Icon(Icons.close, color: cs.onSurfaceVariant),
                         onPressed: () {
                           _searchController.clear();
-                          setState(() => _results = []);
                         },
                       ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
-                  borderSide: BorderSide.none,
+                  borderSide: BorderSide(color: cs.outline),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
-                  borderSide: BorderSide.none,
+                  borderSide: BorderSide(color: cs.outline),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
-                  borderSide: const BorderSide(
-                    color: Color(0xFF015E53),
-                    width: 1.5,
-                  ),
+                  borderSide: BorderSide(color: cs.primary, width: 1.5),
                 ),
               ),
-              onChanged: (_) => setState(() {}),
               onSubmitted: (_) => _searchArticles(),
             ),
 
             const SizedBox(height: 20),
 
             Expanded(
-              child: _searchController.text.isEmpty
+              child: _searchController.text.trim().isEmpty
                   ? _buildSuggestions(theme, cs)
+                  : _hasError
+                  ? const Center(
+                      child: Text(
+                        'Could not load articles. Check your connection and try again.',
+                      ),
+                    )
                   : _isLoading
                   ? Center(
                       child: CircularProgressIndicator(
@@ -170,7 +192,7 @@ class _SearchScreenState extends State<SearchScreen> {
             itemBuilder: (context, index) {
               final keyword = _suggestions[index];
               return ListTile(
-                leading: const Icon(Icons.search, color: Color(0xFF015E53)),
+                leading: Icon(Icons.search, color: cs.primary),
                 title: Text(
                   keyword,
                   style: TextStyle(fontSize: 15, color: cs.onSurface),
@@ -197,15 +219,6 @@ class _SearchScreenState extends State<SearchScreen> {
         return InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: () {
-            if (userId != null) {
-              ReadingHistoryViewModel().addOrUpdateHistory(
-                userId: userId!,
-                articleId: article.id,
-                title: article.title,
-                description: article.description,
-                image: article.image,
-              );
-            }
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -220,22 +233,12 @@ class _SearchScreenState extends State<SearchScreen> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: article.image.isNotEmpty
-                      ? Image.network(
-                          article.image,
-                          width: 90,
-                          height: 70,
-                          fit: BoxFit.cover,
-                        )
-                      : Container(
-                          width: 90,
-                          height: 70,
-                          color: cs.surfaceContainerHighest,
-                          child: const Icon(
-                            Icons.article_outlined,
-                            color: Colors.white,
-                          ),
-                        ),
+                  child: ArticleImage(
+                    article.image,
+                    width: 90,
+                    height: 70,
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

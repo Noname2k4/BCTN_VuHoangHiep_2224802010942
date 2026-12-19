@@ -30,7 +30,7 @@ class AppSettingsScreen extends StatelessWidget {
             icon: Icons.dark_mode_outlined,
             title: 'Dark mode',
             trailing: Switch(
-              activeThumbColor: const Color(0xFF015E53),
+              activeThumbColor: theme.colorScheme.primary,
               value: isDarkMode,
               onChanged: (value) =>
                   context.read<ThemeViewModel>().toggleTheme(value),
@@ -85,7 +85,7 @@ class AppSettingsScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return ListTile(
-      leading: Icon(icon, color: const Color(0xFF015E53)),
+      leading: Icon(icon, color: theme.colorScheme.primary),
       title: Text(
         title,
         style: theme.textTheme.bodyLarge?.copyWith(

@@ -1,3 +1,4 @@
+import 'package:newss/features/widgets/article_image.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 
@@ -99,7 +100,7 @@ class _FeaturedArticleCarouselState extends State<FeaturedArticleCarousel> {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        child: Image.network(
+                        child: ArticleImage(
                           article.image,
                           height: 200,
                           width: double.infinity,
@@ -132,9 +133,7 @@ class _FeaturedArticleCarouselState extends State<FeaturedArticleCarousel> {
                             article.date.toLocal().toString().split(' ')[0],
                             style: TextStyle(
                               fontSize: 12,
-                              color: theme.colorScheme.onSurface.withOpacity(
-                                0.5,
-                              ),
+                              color: theme.colorScheme.onSurfaceVariant,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -147,16 +146,14 @@ class _FeaturedArticleCarouselState extends State<FeaturedArticleCarousel> {
                                   Icon(
                                     Icons.comment_outlined,
                                     size: 14,
-                                    color: theme.colorScheme.onSurface
-                                        .withOpacity(0.5),
+                                    color: theme.colorScheme.onSurfaceVariant,
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
                                     '$count',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: theme.colorScheme.onSurface
-                                          .withOpacity(0.5),
+                                      color: theme.colorScheme.onSurfaceVariant,
                                     ),
                                   ),
                                 ],

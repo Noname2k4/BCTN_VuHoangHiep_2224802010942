@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../widgets/app_select_field.dart';
 import '../../models/user_model.dart';
 import '../../viewmodel/authen_viewmodel.dart';
 
@@ -44,16 +45,19 @@ class _EditUserPageState extends State<EditUserPage> {
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Cập nhật thất bại')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Cập nhật thất bại')));
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
   }
 
-  Widget _field(String label, TextEditingController ctrl,
-      {TextInputType keyboardType = TextInputType.text}) {
+  Widget _field(
+    String label,
+    TextEditingController ctrl, {
+    TextInputType keyboardType = TextInputType.text,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
@@ -63,7 +67,7 @@ class _EditUserPageState extends State<EditUserPage> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: Colors.grey.shade100,
+          fillColor: Theme.of(context).colorScheme.surfaceContainerLow,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
@@ -76,14 +80,14 @@ class _EditUserPageState extends State<EditUserPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text(
           'Chi tiết người dùng',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
         elevation: 1,
       ),
       body: SingleChildScrollView(
@@ -91,7 +95,7 @@ class _EditUserPageState extends State<EditUserPage> {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
@@ -106,34 +110,30 @@ class _EditUserPageState extends State<EditUserPage> {
             children: [
               const Text(
                 'Thông tin người dùng',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
               _field('Họ và tên', _nameCtrl),
-              _field('Email', _emailCtrl, keyboardType: TextInputType.emailAddress),
+              _field(
+                'Email',
+                _emailCtrl,
+                keyboardType: TextInputType.emailAddress,
+              ),
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),
-                child: DropdownButtonFormField<String>(
+                child: AppSelectField<String>(
+                  label: 'Role',
+                  leadingIcon: Icons.manage_accounts_outlined,
                   initialValue: _role,
                   items: _roles
-                      .map((r) => DropdownMenuItem(
-                            value: r,
-                            child: Text(r[0].toUpperCase() + r.substring(1)),
-                          ))
+                      .map(
+                        (r) => DropdownMenuItem(
+                          value: r,
+                          child: Text(r[0].toUpperCase() + r.substring(1)),
+                        ),
+                      )
                       .toList(),
                   onChanged: (v) => setState(() => _role = v!),
-                  decoration: InputDecoration(
-                    labelText: 'Role',
-                    filled: true,
-                    fillColor: Colors.grey.shade100,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
                 ),
               ),
               const SizedBox(height: 24),
@@ -142,8 +142,8 @@ class _EditUserPageState extends State<EditUserPage> {
                 child: ElevatedButton(
                   onPressed: _isSaving ? null : _save,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black, 
-                    foregroundColor: Colors.white, 
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -166,7 +166,7 @@ class _EditUserPageState extends State<EditUserPage> {
                           ),
                         ),
                 ),
-              )
+              ),
             ],
           ),
         ),

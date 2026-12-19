@@ -1,3 +1,4 @@
+import '../../../../core/theme/app_surfaces.dart';
 import '../../../widgets/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -34,7 +35,7 @@ class ProfileTab extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: colors.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -66,7 +67,7 @@ class ProfileTab extends StatelessWidget {
             const SizedBox(height: 20),
 
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
               child: Column(
                 children: [
                   _buildMenuItem(
@@ -221,11 +222,8 @@ class ProfileTab extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      decoration: AppSurfaces.panel(context, radius: 14),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
         leading: Icon(icon, color: color ?? colors.onSurface, size: 26),

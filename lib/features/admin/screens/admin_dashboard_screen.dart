@@ -8,6 +8,7 @@ import 'user_manager_page.dart';
 import 'profile_screen.dart';
 import '../../viewmodel/authen_viewmodel.dart';
 import 'package:provider/provider.dart';
+import '../../../core/theme/theme_viewmodel.dart';
 
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
@@ -30,22 +31,28 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         elevation: 1,
         leading: Builder(
           builder: (context) {
             return IconButton(
-              icon: const Icon(Icons.menu, color: Colors.black87),
+              icon: Icon(
+                Icons.menu,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
               onPressed: () => Scaffold.of(context).openDrawer(),
             );
           },
         ),
-        title: const Text(
+        title: Text(
           "Admin Panel",
-          style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         actions: [
           Consumer<AuthenViewModel>(
@@ -87,40 +94,61 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   Drawer _buildDrawer(BuildContext context) {
     return Drawer(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       child: SafeArea(
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.all(20),
-              child: Text(
-                "MENU QUẢN LÝ",
-                style: TextStyle(
-                  color: Colors.black54,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+            Expanded(
+              child: ListView(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(20),
+                    child: Text(
+                      "MENU QUẢN LÝ",
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  _drawerItem(Icons.dashboard, "Dashboard", 0),
+                  _drawerItem(Icons.grid_view, "Quản lý danh mục", 1),
+                  _drawerItem(Icons.article, "Quản lý bài viết", 2),
+                  _drawerItem(Icons.comment_outlined, "Quản lý bình luận", 4),
+                  if (context
+                          .watch<AuthenViewModel>()
+                          .currentUser
+                          ?.role
+                          .toLowerCase() ==
+                      'admin')
+                    _drawerItem(Icons.person, "Quản lý người dùng", 3),
+
+                  const Divider(indent: 16, endIndent: 16, height: 24),
+                  SwitchListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                    secondary: Icon(
+                      context.watch<ThemeViewModel>().isDarkMode
+                          ? Icons.dark_mode_outlined
+                          : Icons.light_mode_outlined,
+                    ),
+                    title: const Text('Chế độ tối'),
+                    value: context.watch<ThemeViewModel>().isDarkMode,
+                    onChanged: (value) =>
+                        context.read<ThemeViewModel>().toggleTheme(value),
+                  ),
+                ],
               ),
             ),
-
-            _drawerItem(Icons.dashboard, "Dashboard", 0),
-            _drawerItem(Icons.grid_view, "Quản lý danh mục", 1),
-            _drawerItem(Icons.article, "Quản lý bài viết", 2),
-            _drawerItem(Icons.comment_outlined, "Quản lý bình luận", 4),
-            if (context
-                    .watch<AuthenViewModel>()
-                    .currentUser
-                    ?.role
-                    .toLowerCase() ==
-                'admin')
-              _drawerItem(Icons.person, "Quản lý người dùng", 3),
-
-            const Spacer(),
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(12),
               child: Text(
                 "Phiên bản 1.0.0",
-                style: TextStyle(color: Colors.black45, fontSize: 13),
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 13,
+                ),
               ),
             ),
           ],
@@ -146,14 +174,18 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           children: [
             Icon(
               icon,
-              color: selected ? Colors.blue : Colors.black87,
+              color: selected
+                  ? Colors.blue
+                  : Theme.of(context).colorScheme.onSurface,
               size: 22,
             ),
             const SizedBox(width: 12),
             Text(
               title,
               style: TextStyle(
-                color: selected ? Colors.blue : Colors.black87,
+                color: selected
+                    ? Colors.blue
+                    : Theme.of(context).colorScheme.onSurface,
                 fontSize: 16,
                 fontWeight: selected ? FontWeight.bold : FontWeight.normal,
               ),

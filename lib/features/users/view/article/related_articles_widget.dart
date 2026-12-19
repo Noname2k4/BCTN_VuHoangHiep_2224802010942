@@ -1,3 +1,4 @@
+import 'package:newss/features/widgets/article_image.dart';
 import 'package:flutter/material.dart';
 import '../../../models/article_model.dart';
 import '../../../viewmodel/article_viewmodel.dart';
@@ -76,7 +77,7 @@ class RelatedArticlesWidget extends StatelessWidget {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
+                          child: ArticleImage(
                             article.image,
                             width: 80,
                             height: 80,

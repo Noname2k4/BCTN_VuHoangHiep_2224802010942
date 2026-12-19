@@ -1,3 +1,4 @@
+import 'package:newss/features/widgets/article_image.dart';
 import '../../../viewmodel/article_viewmodel.dart';
 import 'package:flutter/material.dart';
 import '../../../models/reading_history_model.dart';
@@ -95,16 +96,6 @@ class ReadingHistoryScreen extends StatelessWidget {
                           builder: (_) => ArticleDetail(article: article),
                         ),
                       );
-
-                      Future.microtask(() {
-                        ReadingHistoryViewModel().addOrUpdateHistory(
-                          userId: userId,
-                          articleId: article.id,
-                          title: article.title,
-                          description: article.description,
-                          image: article.image,
-                        );
-                      });
                     },
 
                     child: Container(
@@ -114,24 +105,12 @@ class ReadingHistoryScreen extends StatelessWidget {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(6),
-                            child: item.image.isNotEmpty
-                                ? Image.network(
-                                    item.image,
-                                    width: 100,
-                                    height: 80,
-                                    fit: BoxFit.cover,
-                                  )
-                                : Container(
-                                    width: 100,
-                                    height: 80,
-                                    color: theme
-                                        .colorScheme
-                                        .surfaceContainerHighest,
-                                    child: Icon(
-                                      Icons.article_outlined,
-                                      color: theme.colorScheme.onSurfaceVariant,
-                                    ),
-                                  ),
+                            child: ArticleImage(
+                              item.image,
+                              width: 100,
+                              height: 80,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                           const SizedBox(width: 12),
 

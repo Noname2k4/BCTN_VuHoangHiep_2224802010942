@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../widgets/app_select_field.dart';
 import '../../models/article_model.dart';
 import '../../models/category_model.dart';
 import '../../viewmodel/article_viewmodel.dart';
@@ -106,12 +107,12 @@ class _EditArticlePageState extends State<EditArticlePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
         title: const Text(
           'Sửa bài viết',
           style: TextStyle(fontWeight: FontWeight.bold),
@@ -141,7 +142,10 @@ class _EditArticlePageState extends State<EditArticlePage> {
                   _section(
                     title: 'Danh mục',
                     children: [
-                      DropdownButtonFormField<String>(
+                      AppSelectField<String>(
+                        label: 'Danh mục',
+                        hint: 'Chọn danh mục',
+                        leadingIcon: Icons.category_outlined,
                         initialValue: _selectedCategoryId,
                         items: [
                           const DropdownMenuItem<String>(
@@ -164,15 +168,6 @@ class _EditArticlePageState extends State<EditArticlePage> {
                                 : value,
                           );
                         },
-                        decoration: InputDecoration(
-                          labelText: 'Chọn danh mục',
-                          filled: true,
-                          fillColor: Colors.grey.shade100,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
                       ),
                     ],
                   ),
@@ -194,7 +189,7 @@ class _EditArticlePageState extends State<EditArticlePage> {
                   ElevatedButton(
                     onPressed: _isSaving ? null : _save,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black,
+                      backgroundColor: Theme.of(context).colorScheme.primary,
                       foregroundColor: Colors.white,
                       minimumSize: const Size.fromHeight(48),
                       elevation: 0,
@@ -230,7 +225,7 @@ class _EditArticlePageState extends State<EditArticlePage> {
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -269,7 +264,7 @@ class _EditArticlePageState extends State<EditArticlePage> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: Colors.grey.shade100,
+          fillColor: Theme.of(context).colorScheme.surfaceContainerLow,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,

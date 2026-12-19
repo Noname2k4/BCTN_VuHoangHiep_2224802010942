@@ -1,15 +1,13 @@
+import 'package:newss/features/widgets/article_image.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../models/article_model.dart';
 import '../../../viewmodel/article_viewmodel.dart';
-import '../../../viewmodel/reading_history_viewmodel.dart';
 import '../../../viewmodel/category_viewmodel.dart';
 import '../article/article_detail.dart';
 import 'banner_article_.dart';
 import '../../../../core/color.dart';
-
-enum ArticleSortType { newest, oldest }
 
 class LatestArticlesScreen extends StatefulWidget {
   const LatestArticlesScreen({super.key});
@@ -25,8 +23,6 @@ class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
   late Future<List<ArticleModel>> _futureArticles;
   final String? userId = FirebaseAuth.instance.currentUser?.uid;
 
-  ArticleSortType _sortType = ArticleSortType.newest;
-
   @override
   void initState() {
     super.initState();
@@ -41,25 +37,11 @@ class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
 
   List<ArticleModel> _sortArticles(List<ArticleModel> articles) {
     final sorted = List<ArticleModel>.from(articles);
-    sorted.sort(
-      (a, b) => _sortType == ArticleSortType.newest
-          ? b.date.compareTo(a.date)
-          : a.date.compareTo(b.date),
-    );
+    sorted.sort((a, b) => b.date.compareTo(a.date));
     return sorted;
   }
 
   void _openDetail(ArticleModel article) {
-    if (userId != null) {
-      ReadingHistoryViewModel().addOrUpdateHistory(
-        userId: userId!,
-        articleId: article.id,
-        title: article.title,
-        description: article.description,
-        image: article.image,
-      );
-    }
-
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => ArticleDetail(article: article)),
@@ -75,30 +57,6 @@ class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: PopupMenuButton<ArticleSortType>(
-                icon: Icon(
-                  Icons.filter_list_alt,
-                  size: 22,
-                  color: theme.colorScheme.onSurface.withOpacity(0.7),
-                ),
-                onSelected: (value) {
-                  setState(() => _sortType = value);
-                },
-                itemBuilder: (context) => const [
-                  PopupMenuItem(
-                    value: ArticleSortType.newest,
-                    child: Text('Newest first'),
-                  ),
-                  PopupMenuItem(
-                    value: ArticleSortType.oldest,
-                    child: Text('Oldest first'),
-                  ),
-                ],
-              ),
-            ),
-
             Expanded(
               child: FutureBuilder<List<ArticleModel>>(
                 future: _futureArticles,
@@ -146,7 +104,7 @@ class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.network(
+              child: ArticleImage(
                 article.image,
                 width: 120,
                 height: 95,
@@ -176,7 +134,7 @@ class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 12,
-                      color: theme.colorScheme.onSurface.withOpacity(0.6),
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -187,7 +145,7 @@ class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
                         article.date.toLocal().toString().split(' ')[0],
                         style: TextStyle(
                           fontSize: 11,
-                          color: theme.colorScheme.onSurface.withOpacity(0.5),
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -201,17 +159,14 @@ class _LatestArticlesScreenState extends State<LatestArticlesScreen> {
                               Icon(
                                 Icons.comment_outlined,
                                 size: 13,
-                                color: theme.colorScheme.onSurface.withOpacity(
-                                  0.5,
-                                ),
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
                               const SizedBox(width: 4),
                               Text(
                                 '$count',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: theme.colorScheme.onSurface
-                                      .withOpacity(0.5),
+                                  color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ],

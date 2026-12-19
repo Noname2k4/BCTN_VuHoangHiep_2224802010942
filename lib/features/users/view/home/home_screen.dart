@@ -5,7 +5,7 @@ import '../search/search_tab.dart';
 import '../category/category_tab.dart';
 import '../profile/profile_tab.dart';
 import 'latest_articles_screen.dart';
-import '../notification/notification_screen.dart';
+import '../../../widgets/notification_bell.dart';
 import '../saved/saved_articles_screen.dart';
 import '../../../viewmodel/authen_viewmodel.dart';
 import '../profile/notification_settings_screen.dart';
@@ -81,15 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
           ),
-          IconButton(
-            icon: const Icon(Icons.notifications_none, color: Colors.white),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => NotificationScreen()),
-              );
-            },
-          ),
+          const NotificationBell(color: Colors.white),
         ],
       ),
 
@@ -192,7 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
         currentIndex: _selectedIndex,
         onTap: _handlePrivateTab,
         backgroundColor: theme.scaffoldBackgroundColor,
-        selectedItemColor: primaryColor,
+        selectedItemColor: colorScheme.primary,
         unselectedItemColor: theme.unselectedWidgetColor,
         type: BottomNavigationBarType.fixed,
         items: const [

@@ -1,9 +1,9 @@
+import 'package:newss/features/widgets/article_image.dart';
 import 'package:flutter/material.dart';
 import '../../../models/article_model.dart';
 import '../article/article_detail.dart';
 import '../../../viewmodel/category_viewmodel.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../viewmodel/reading_history_viewmodel.dart';
 
 class ArticlesByCategoryScreen extends StatefulWidget {
   final String categoryId;
@@ -96,16 +96,6 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
               return InkWell(
                 borderRadius: BorderRadius.circular(16),
                 onTap: () {
-                  if (userId != null) {
-                    ReadingHistoryViewModel().addOrUpdateHistory(
-                      userId: userId!,
-                      articleId: article.id,
-                      title: article.title,
-                      description: article.description,
-                      image: article.image,
-                    );
-                  }
-
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -128,25 +118,12 @@ class _ArticlesByCategoryScreenState extends State<ArticlesByCategoryScreen> {
                           topLeft: Radius.circular(16),
                           topRight: Radius.circular(16),
                         ),
-                        child: article.image.isNotEmpty
-                            ? Image.network(
-                                article.image,
-                                width: double.infinity,
-                                height: 180,
-                                fit: BoxFit.cover,
-                              )
-                            : Container(
-                                width: double.infinity,
-                                height: 180,
-                                color: isDark
-                                    ? Colors.grey[800]
-                                    : Colors.grey[300],
-                                child: Icon(
-                                  Icons.article_outlined,
-                                  color: isDark ? Colors.white54 : Colors.grey,
-                                  size: 50,
-                                ),
-                              ),
+                        child: ArticleImage(
+                          article.image,
+                          width: double.infinity,
+                          height: 180,
+                          fit: BoxFit.cover,
+                        ),
                       ),
 
                       Padding(

@@ -1,3 +1,4 @@
+import '../../../core/theme/app_surfaces.dart';
 import '../../widgets/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,14 +15,17 @@ class ProfileScreen extends StatelessWidget {
     final user = auth.currentUser;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           "Hồ sơ cá nhân",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         elevation: 0,
       ),
 
@@ -45,12 +49,8 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
 
-                  Card(
-                    color: Colors.white,
-                    elevation: 3,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+                  Container(
+                    decoration: AppSurfaces.panel(context),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         vertical: 16,
@@ -58,13 +58,19 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          _infoItem(Icons.email, "Email", user.email),
-                          const SizedBox(height: 12),
-
-                          _infoItem(Icons.phone, "Số điện thoại", user.phone),
+                          _infoItem(context, Icons.email, "Email", user.email),
                           const SizedBox(height: 12),
 
                           _infoItem(
+                            context,
+                            Icons.phone,
+                            "Số điện thoại",
+                            user.phone,
+                          ),
+                          const SizedBox(height: 12),
+
+                          _infoItem(
+                            context,
                             Icons.verified_user,
                             "Quyền hạn",
                             user.role,
@@ -94,20 +100,26 @@ class ProfileScreen extends StatelessWidget {
                       final confirm = await showDialog<bool>(
                         context: context,
                         builder: (ctx) => AlertDialog(
-                          backgroundColor: Colors.white,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.surface,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),
-                          title: const Text(
+                          title: Text(
                             "Xác nhận đăng xuất",
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                           ),
-                          content: const Text(
+                          content: Text(
                             "Bạn có chắc chắn muốn đăng xuất không?",
-                            style: TextStyle(color: Colors.black54),
+                            style: TextStyle(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                            ),
                           ),
                           actionsAlignment: MainAxisAlignment.end,
                           actions: [
@@ -119,7 +131,9 @@ class ProfileScreen extends StatelessWidget {
                                   126,
                                   126,
                                 ),
-                                backgroundColor: Colors.white,
+                                backgroundColor: Theme.of(
+                                  context,
+                                ).colorScheme.surface,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(26),
                                 ),
@@ -131,8 +145,12 @@ class ProfileScreen extends StatelessWidget {
 
                             OutlinedButton(
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.black87,
-                                backgroundColor: Colors.white,
+                                foregroundColor: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface,
+                                backgroundColor: Theme.of(
+                                  context,
+                                ).colorScheme.surface,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(26),
                                 ),
@@ -177,10 +195,26 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _infoItem(IconData icon, String label, String value) {
+  Widget _infoItem(
+    BuildContext context,
+    IconData icon,
+    String label,
+    String value,
+  ) {
     return Row(
       children: [
-        Icon(icon, size: 22, color: Color(0xFFB42652)),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primaryContainer,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(
+            icon,
+            size: 22,
+            color: Theme.of(context).colorScheme.onPrimaryContainer,
+          ),
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -188,10 +222,10 @@ class ProfileScreen extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: Colors.black54,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               Text(

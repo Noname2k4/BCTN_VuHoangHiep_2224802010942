@@ -1,7 +1,7 @@
+import 'package:newss/features/widgets/article_image.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../models/article_model.dart';
-import '../../../viewmodel/reading_history_viewmodel.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../article/article_detail.dart';
 
@@ -89,16 +89,6 @@ class _HighlightBannerState extends State<HighlightBanner> {
             final article = widget.articles[index];
             return GestureDetector(
               onTap: () {
-                if (userId != null) {
-                  ReadingHistoryViewModel().addOrUpdateHistory(
-                    userId: userId!,
-                    articleId: article.id,
-                    title: article.title,
-                    description: article.description,
-                    image: article.image,
-                  );
-                }
-
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -108,25 +98,12 @@ class _HighlightBannerState extends State<HighlightBanner> {
               },
               child: Stack(
                 children: [
-                  if (article.image.isNotEmpty)
-                    Image.network(
-                      article.image,
-                      width: double.infinity,
-                      height: double.infinity,
-                      fit: BoxFit.cover,
-                    )
-                  else
-                    Container(
-                      color: Colors.grey[800],
-                      width: double.infinity,
-                      height: double.infinity,
-                      alignment: Alignment.center,
-                      child: const Icon(
-                        Icons.image,
-                        color: Colors.white54,
-                        size: 48,
-                      ),
-                    ),
+                  ArticleImage(
+                    article.image,
+                    width: double.infinity,
+                    height: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
 
                   Positioned(
                     top: 8,
@@ -159,8 +136,8 @@ class _HighlightBannerState extends State<HighlightBanner> {
                       padding: const EdgeInsets.all(12),
                       child: Text(
                         article.title,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),

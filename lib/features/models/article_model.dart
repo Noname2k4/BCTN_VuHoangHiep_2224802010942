@@ -47,7 +47,7 @@ class ArticleModel {
       content: data['content'] ?? '',
       comment: data['comment'] ?? '',
       categoryId: data['categoryId'] ?? '',
-      date: (data['date'] as Timestamp).toDate(),
+      date: (data['date'] as Timestamp?)?.toDate() ?? DateTime.now(),
       isVisible: data['isVisible'] ?? true,
     );
   }

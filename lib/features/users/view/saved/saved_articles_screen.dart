@@ -1,3 +1,4 @@
+import 'package:newss/features/widgets/article_image.dart';
 import 'saved_words_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -190,22 +191,12 @@ class _SavedArticlesScreenState extends State<_SavedArticlesList> {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),
-                            child: article.image.isNotEmpty
-                                ? Image.network(
-                                    article.image,
-                                    width: 100,
-                                    height: 80,
-                                    fit: BoxFit.cover,
-                                  )
-                                : Container(
-                                    width: 100,
-                                    height: 80,
-                                    color: colors.surfaceContainerHighest,
-                                    child: Icon(
-                                      Icons.article_outlined,
-                                      color: colors.onSurfaceVariant,
-                                    ),
-                                  ),
+                            child: ArticleImage(
+                              article.image,
+                              width: 100,
+                              height: 80,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(

@@ -1,3 +1,5 @@
+import '../../../core/theme/app_surfaces.dart';
+import 'package:newss/features/widgets/article_image.dart';
 import '../../viewmodel/category_viewmodel.dart';
 import '../../models/category_model.dart';
 import 'package:flutter/material.dart';
@@ -116,7 +118,7 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
   void _showVisibilityBottomSheet(ArticleModel article) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -173,7 +175,7 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           Padding(
@@ -209,7 +211,7 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
                 hintText: "Tìm kiếm bài viết...",
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: Theme.of(context).colorScheme.surface,
                 contentPadding: const EdgeInsets.symmetric(
                   vertical: 12,
                   horizontal: 16,
@@ -269,24 +271,14 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
                             horizontal: 12,
                             vertical: 6,
                           ),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withOpacity(0.2),
-                                blurRadius: 5,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
+                          decoration: AppSurfaces.panel(context),
                           child: Padding(
                             padding: const EdgeInsets.all(12),
                             child: Row(
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(10),
-                                  child: Image.network(
+                                  child: ArticleImage(
                                     article.image,
                                     width: 70,
                                     height: 70,
@@ -321,18 +313,22 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
-                                          color: Colors.grey[700],
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
                                         ),
                                       ),
                                       const SizedBox(height: 6),
 
                                       Row(
                                         children: [
-                                          const Text(
+                                          Text(
                                             "Trạng thái:",
                                             style: TextStyle(
                                               fontSize: 12,
-                                              color: Colors.black54,
+                                              color: Theme.of(
+                                                context,
+                                              ).colorScheme.onSurfaceVariant,
                                             ),
                                           ),
                                           const SizedBox(width: 6),
@@ -352,7 +348,9 @@ class _ArticleManagerPageState extends State<ArticleManagerPage> {
                                                     vertical: 6,
                                                   ),
                                               decoration: BoxDecoration(
-                                                color: Colors.grey.shade100,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .surfaceContainerLow,
                                                 borderRadius:
                                                     BorderRadius.circular(8),
                                               ),
